@@ -1,10 +1,10 @@
+
 :{$PORT:80} {
     root * /app/public
+
     encode zstd gzip
 
     php_server {
         try_files {path} index.php
     }
-}git add Caddyfile
-git commit -m "Add Caddyfile for Vercel deployment"
-git push origin main
+}
