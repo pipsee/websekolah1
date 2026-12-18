@@ -1,0 +1,4686 @@
+/********** Template CSS **********/
+:root {
+    --primary: #FF5E14;
+    --secondary: #5F656F;
+    --light: #F5F5F5;
+    --dark: #02245B;
+}
+
+.back-to-top {
+    position: fixed;
+    display: none;
+    right: 30px;
+    bottom: 30px;
+    z-index: 99;
+}
+
+h1,
+h2,
+.h1,
+.h2,
+.fw-bold {
+    font-weight: 700 !important;
+}
+
+h3,
+h4,
+.h3,
+.h4,
+.fw-medium {
+    font-weight: 600 !important;
+}
+
+h5,
+h6,
+.h5,
+.h6,
+.fw-semi-bold {
+    font-weight: 500 !important;
+}
+
+
+/*** Spinner ***/
+#spinner {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s ease-out, visibility 0s linear .5s;
+    z-index: 99999;
+}
+
+#spinner.show {
+    transition: opacity .5s ease-out, visibility 0s linear 0s;
+    visibility: visible;
+    opacity: 1;
+}
+
+
+/*** Button ***/
+.btn {
+    transition: .5s;
+    font-weight: 500;
+}
+
+.btn-effect {
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+
+.btn-effect::after {
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    content: "";
+    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, .35), transparent);
+    transform: skewX(-20deg);
+    transition: left .45s ease;
+    pointer-events: none;
+}
+
+.btn-effect:hover {
+    box-shadow: 0 .6rem 1.25rem rgba(2, 36, 91, .2);
+    filter: brightness(1.05);
+}
+
+.btn-effect:not(.animated):hover {
+    transform: translateY(-3px);
+}
+
+.btn-effect:hover::after {
+    left: 140%;
+}
+
+.btn-effect:active {
+    filter: brightness(.95);
+}
+
+.btn-effect:not(.animated):active {
+    transform: translateY(-1px) scale(.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-effect,
+    .btn-effect::after {
+        transition: none;
+    }
+
+    .btn-effect:hover,
+    .btn-effect:active {
+        transform: none;
+    }
+}
+
+.btn-primary,
+.btn-outline-primary:hover {
+    color: #FFFFFF;
+}
+
+.btn-square {
+    width: 38px;
+    height: 38px;
+}
+
+.btn-sm-square {
+    width: 32px;
+    height: 32px;
+}
+
+.btn-lg-square {
+    width: 48px;
+    height: 48px;
+}
+
+.btn-square,
+.btn-sm-square,
+.btn-lg-square {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: normal;
+}
+
+
+.topbar-right {
+    position: relative;
+    background: var(--primary);
+}
+
+.topbar-right::before {
+    position: absolute;
+    content: "";
+    width: 30px;
+    height: 100%;
+    top: 0;
+    left: -15px;
+    transform: skewX(-30deg);
+    background-color: var(--primary);
+}
+
+
+/*** Navbar ***/
+.school-navbar {
+    top: 0;
+    z-index: 1030;
+    padding: 0;
+    border-bottom: 2px solid rgba(242, 140, 40, .9);
+    background: #02245B;
+    box-shadow: 0 .35rem 1.25rem rgba(2, 36, 91, .12);
+    transition: box-shadow .25s ease, border-color .25s ease;
+}
+
+.school-navbar.is-scrolled {
+    border-color: #f28c28;
+    box-shadow: 0 .55rem 1.5rem rgba(2, 36, 91, .18);
+}
+
+.school-navbar-inner {
+    min-height: 82px;
+    padding-right: clamp(1rem, 3vw, 2.5rem);
+    padding-left: clamp(1rem, 3vw, 2.5rem);
+}
+
+.school-navbar .school-navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .8rem;
+    height: auto;
+    margin: 0 1.5rem 0 0;
+    padding: 0;
+    color: #FFFFFF;
+    text-decoration: none;
+    background: transparent;
+}
+
+.school-brand-icon {
+    display: inline-flex;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #f28c28;
+    color: #02245B;
+    font-size: 1.35rem;
+    box-shadow: 0 .35rem .8rem rgba(242, 140, 40, .22);
+}
+
+.school-brand-copy {
+    display: grid;
+    gap: .12rem;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.school-brand-copy strong {
+    color: #FFFFFF;
+    font-family: Rubik, "Open Sans", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .025em;
+}
+
+.school-brand-copy strong span {
+    color: #e77a14;
+}
+
+.school-brand-copy small {
+    color: rgba(255, 255, 255, .72);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.school-navbar .school-navbar-nav {
+    align-items: center;
+    gap: clamp(.15rem, .45vw, .55rem);
+}
+
+.school-navbar .navbar-nav .nav-link {
+    position: relative;
+    margin: 0;
+    padding: 1.85rem .55rem;
+    color: #e7eef9;
+    font-size: .9rem;
+    font-weight: 600;
+    outline: none;
+    transition: color .2s ease, transform .2s ease;
+}
+
+.school-navbar .navbar-nav .nav-link::before {
+    position: absolute;
+    right: .55rem;
+    bottom: 1.25rem;
+    left: .55rem;
+    height: 2px;
+    border-radius: 2px;
+    background: #f28c28;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+}
+
+.school-navbar .navbar-nav .nav-link:hover,
+.school-navbar .navbar-nav .nav-link.active,
+.school-navbar .navbar-nav .show > .nav-link {
+    color: #f7a34e;
+}
+
+.school-navbar .navbar-nav .nav-link:hover::before,
+.school-navbar .navbar-nav .nav-link.active::before,
+.school-navbar .navbar-nav .show > .nav-link::before {
+    transform: scaleX(1);
+}
+
+.school-navbar .dropdown-toggle::after {
+    margin-left: .4rem;
+    border: 0;
+    content: "\f107";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    vertical-align: middle;
+}
+
+.school-navbar-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .8rem;
+    margin-left: 1rem;
+}
+
+.school-user-name {
+    max-width: 150px;
+    overflow: hidden;
+    color: #e7eef9;
+    font-size: .85rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.school-navbar .school-auth-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #f28c28;
+    border-radius: .6rem;
+    padding: .65rem 1.1rem;
+    background: #f28c28;
+    color: #102b4b;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 .3rem .8rem rgba(242, 140, 40, .2);
+    transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.school-navbar .school-auth-button:hover,
+.school-navbar .school-auth-button:focus-visible {
+    transform: translateY(-2px);
+    border-color: #ffad52;
+    background: #ffad52;
+    color: #102b4b;
+    box-shadow: 0 .55rem 1rem rgba(242, 140, 40, .3);
+}
+
+.school-navbar .school-navbar-toggler {
+    width: 44px;
+    height: 42px;
+    padding: .45rem;
+    border: 1px solid rgba(242, 140, 40, .7);
+    border-radius: .55rem;
+    background: rgba(255, 255, 255, .08);
+    box-shadow: none;
+}
+
+.school-navbar .school-navbar-toggler:focus {
+    box-shadow: 0 0 0 .2rem rgba(242, 140, 40, .25);
+}
+
+.school-navbar .school-navbar-toggler .navbar-toggler-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    filter: brightness(0) invert(1);
+}
+
+.school-navbar .school-dropdown-menu {
+    min-width: 13rem;
+    margin-top: .2rem;
+    padding: .45rem;
+    border: 1px solid #e8edf4;
+    border-radius: .75rem;
+    background: #FFFFFF;
+    box-shadow: 0 .8rem 2rem rgba(2, 36, 91, .16);
+}
+
+.school-navbar .school-dropdown-menu .dropdown-item {
+    border-radius: .45rem;
+    padding: .65rem .8rem;
+    color: #334155;
+    font-size: .9rem;
+    font-weight: 500;
+    transition: color .2s ease, background-color .2s ease, padding-left .2s ease;
+}
+
+.school-navbar .school-dropdown-menu .dropdown-item:hover,
+.school-navbar .school-dropdown-menu .dropdown-item:focus {
+    padding-left: 1rem;
+    background: #fff4e8;
+    color: #b65b0c;
+}
+
+@media (min-width: 992px) {
+    .school-navbar .school-navbar-dropdown .dropdown-menu {
+        display: block;
+        top: calc(100% + .55rem);
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+    }
+
+    .school-navbar .school-navbar-dropdown:hover .dropdown-menu,
+    .school-navbar .school-navbar-dropdown:focus-within .dropdown-menu,
+    .school-navbar .school-navbar-dropdown .dropdown-menu.show {
+        top: calc(100% + .15rem);
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .school-navbar.is-scrolled .school-navbar-inner {
+        min-height: 70px;
+    }
+
+    .school-navbar.is-scrolled .navbar-nav .nav-link {
+        padding-top: 1.45rem;
+        padding-bottom: 1.45rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .school-navbar-inner {
+        min-height: 72px;
+    }
+
+    .school-navbar .school-navbar-brand {
+        margin-right: auto;
+    }
+
+    .school-navbar .navbar-collapse {
+        padding: .5rem 0 1rem;
+        border-top: 1px solid rgba(255, 255, 255, .16);
+    }
+
+    .school-navbar .school-navbar-nav {
+        align-items: stretch;
+        gap: .1rem;
+        padding: .5rem 0;
+    }
+
+    .school-navbar .navbar-nav .nav-link {
+        padding: .7rem .5rem;
+    }
+
+    .school-navbar .navbar-nav .nav-link::before {
+        right: auto;
+        bottom: .4rem;
+        left: .5rem;
+        width: 2.5rem;
+    }
+
+    .school-navbar .school-navbar-dropdown .dropdown-menu {
+        margin: .2rem 0 .5rem;
+    }
+
+    .school-navbar-actions {
+        justify-content: flex-start;
+        margin: .4rem 0 0;
+        padding-top: .85rem;
+        border-top: 1px solid rgba(255, 255, 255, .16);
+    }
+}
+
+@media (max-width: 420px) {
+    .school-brand-icon {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+        border-radius: 12px;
+    }
+
+    .school-brand-copy strong {
+        font-size: .92rem;
+    }
+
+    .school-brand-copy small {
+        font-size: .68rem;
+    }
+
+    .school-navbar-inner {
+        padding-right: .8rem;
+        padding-left: .8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .school-navbar,
+    .school-navbar .navbar-nav .nav-link,
+    .school-navbar .navbar-nav .nav-link::before,
+    .school-navbar .school-auth-button,
+    .school-navbar .school-dropdown-menu,
+    .school-navbar .school-dropdown-menu .dropdown-item {
+        transition: none;
+    }
+
+    .school-navbar .navbar-nav .nav-link:hover,
+    .school-navbar .school-auth-button:hover {
+        transform: none;
+    }
+}
+
+
+/*** Header ***/
+.carousel-caption {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(to right, rgba(2, 36, 91, 1) 0%, rgba(2, 36, 91, 0) 100%);
+    z-index: 1;
+}
+
+#header-carousel {
+    overflow: hidden;
+    background: #02245B;
+}
+
+#header-carousel .carousel-item {
+    position: relative;
+    height: clamp(34rem, 78vh, 48rem);
+    min-height: 34rem;
+    transition-duration: .85s;
+    transition-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+
+#header-carousel .carousel-item > img.w-100 {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    transform: scale(1.015);
+    transition: transform 7s cubic-bezier(.2, .7, .2, 1);
+}
+
+#header-carousel .carousel-item.active > img.w-100 {
+    transform: scale(1.08);
+}
+
+#header-carousel .carousel-caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: clamp(2rem, 5vw, 4.5rem);
+    background:
+        linear-gradient(90deg, rgba(2, 20, 45, .94) 0%, rgba(2, 36, 91, .78) 48%, rgba(2, 36, 91, .25) 100%),
+        linear-gradient(0deg, rgba(2, 20, 45, .25), transparent 55%);
+    text-align: left;
+}
+
+#header-carousel .carousel-caption::before,
+#header-carousel .carousel-caption::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+}
+
+#header-carousel .carousel-caption::before {
+    top: 50%;
+    left: 0;
+    width: 5px;
+    height: clamp(9rem, 25vh, 15rem);
+    border-radius: 0 5px 5px 0;
+    background: linear-gradient(180deg, #f28c28 0%, rgba(242, 140, 40, .12) 100%);
+    transform: translateY(-50%);
+}
+
+#header-carousel .carousel-caption::after {
+    right: 7%;
+    bottom: -34%;
+    width: clamp(15rem, 34vw, 32rem);
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2rem rgba(255, 255, 255, .035), 0 0 0 4rem rgba(255, 255, 255, .025);
+}
+
+#header-carousel .carousel-caption .container {
+    position: relative;
+    z-index: 1;
+}
+
+#header-carousel .carousel-caption .col-lg-10 {
+    max-width: 1000px;
+}
+
+.hero-eyebrow {
+    margin-bottom: 1.1rem;
+    color: #f28c28;
+    font-size: clamp(.95rem, 1.5vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.carousel-title-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    margin-bottom: 2rem;
+}
+
+#header-carousel .carousel-item img.carousel-school-logo {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: block;
+    flex: 0 0 clamp(5rem, 9vw, 7.5rem);
+    width: clamp(5rem, 9vw, 7.5rem);
+    height: clamp(5rem, 9vw, 7.5rem);
+    padding: .3rem;
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 .6rem 1.5rem rgba(0, 0, 0, .28);
+    object-fit: contain;
+}
+
+#header-carousel .hero-title {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: clamp(2.7rem, 5.3vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -.045em;
+    line-height: 1.04;
+    text-shadow: 0 3px 20px rgba(0, 0, 0, .35);
+}
+
+.hero-title-accent {
+    color: #f28c28;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .85rem;
+}
+
+#header-carousel .hero-button {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: .65rem;
+    padding: .85rem 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease;
+}
+
+#header-carousel .hero-button-primary {
+    border-color: #f28c28;
+    background: #f28c28;
+    color: #102b4b;
+    box-shadow: 0 .5rem 1.25rem rgba(242, 140, 40, .24);
+}
+
+#header-carousel .hero-button-primary:hover,
+#header-carousel .hero-button-primary:focus-visible {
+    transform: translateY(-3px);
+    border-color: #ffad52;
+    background: #ffad52;
+    color: #102b4b;
+    box-shadow: 0 .8rem 1.5rem rgba(242, 140, 40, .32);
+}
+
+#header-carousel .hero-button-secondary {
+    border-color: rgba(255, 255, 255, .72);
+    background: rgba(255, 255, 255, .1);
+    color: #FFFFFF;
+    backdrop-filter: blur(8px);
+}
+
+#header-carousel .hero-button-secondary:hover,
+#header-carousel .hero-button-secondary:focus-visible {
+    transform: translateY(-3px);
+    border-color: #FFFFFF;
+    background: #FFFFFF;
+    color: #02245B;
+    box-shadow: 0 .8rem 1.5rem rgba(0, 0, 0, .2);
+}
+
+#header-carousel .carousel-item.active .hero-eyebrow {
+    animation: hero-fade-up .65s .1s both;
+}
+
+#header-carousel .carousel-item.active .carousel-school-logo {
+    animation: hero-logo-entrance .7s .22s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+#header-carousel .carousel-item.active .hero-title {
+    animation: hero-fade-up .7s .38s both;
+}
+
+#header-carousel .carousel-item.active .hero-button:nth-child(1) {
+    animation: hero-fade-up .6s .55s both;
+}
+
+#header-carousel .carousel-item.active .hero-button:nth-child(2) {
+    animation: hero-fade-up .6s .68s both;
+}
+
+@keyframes hero-fade-up {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes hero-logo-entrance {
+    from {
+        opacity: 0;
+        transform: scale(.82);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .carousel-title-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .85rem;
+        margin-bottom: 1.5rem;
+    }
+
+    #header-carousel .carousel-item img.carousel-school-logo {
+        flex-basis: 4.25rem;
+        width: 4.25rem;
+        height: 4.25rem;
+    }
+
+    #header-carousel .carousel-item {
+        height: clamp(29rem, 68vh, 36rem);
+        min-height: 29rem;
+    }
+
+    #header-carousel .carousel-caption {
+        padding: 1.5rem 1rem 4rem;
+        background:
+            linear-gradient(90deg, rgba(2, 20, 45, .94), rgba(2, 36, 91, .67)),
+            linear-gradient(0deg, rgba(2, 20, 45, .35), transparent);
+    }
+
+    #header-carousel .carousel-caption .container {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    #header-carousel .hero-title {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+        letter-spacing: -.035em;
+        line-height: 1.08;
+    }
+
+    .hero-eyebrow {
+        margin-bottom: .85rem;
+        font-size: .9rem;
+        letter-spacing: .16em;
+    }
+
+    #header-carousel .hero-button {
+        min-height: 48px;
+        padding: .75rem 1rem;
+        font-size: .9rem;
+    }
+
+    #header-carousel .carousel-control-prev,
+    #header-carousel .carousel-control-next {
+        top: auto;
+        bottom: .75rem;
+        width: 42px;
+        height: 42px;
+        transform: none;
+    }
+
+    #header-carousel .carousel-indicators {
+        bottom: 1.25rem;
+    }
+
+    #header-carousel .carousel-control-prev {
+        left: .85rem;
+    }
+
+    #header-carousel .carousel-control-next {
+        right: .85rem;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+    #header-carousel .hero-title {
+        font-size: clamp(2.8rem, 6vw, 4rem);
+    }
+
+    #header-carousel .carousel-title-group {
+        gap: 1.1rem;
+    }
+}
+
+#header-carousel .carousel-indicators {
+    z-index: 2;
+    bottom: 1.5rem;
+    align-items: center;
+    gap: .4rem;
+    margin-bottom: 0;
+}
+
+#header-carousel .carousel-indicators [data-bs-target] {
+    width: 1.5rem;
+    height: 4px;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    opacity: .55;
+    transition: width .25s ease, opacity .25s ease, background-color .25s ease;
+}
+
+#header-carousel .carousel-indicators .active {
+    width: 2.75rem;
+    background-color: #f28c28;
+    opacity: 1;
+}
+
+#header-carousel .carousel-control-prev,
+#header-carousel .carousel-control-next {
+    top: 50%;
+    bottom: auto;
+    z-index: 3;
+    width: 50px;
+    height: 50px;
+    margin: 0;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .12);
+    opacity: .9;
+    transform: translateY(-50%);
+    backdrop-filter: blur(8px);
+    transition: background-color .25s ease, border-color .25s ease, transform .25s ease, opacity .25s ease;
+}
+
+#header-carousel .carousel-control-prev {
+    left: 1.5rem;
+}
+
+#header-carousel .carousel-control-next {
+    right: 1.5rem;
+}
+
+#header-carousel .carousel-control-prev:hover,
+#header-carousel .carousel-control-next:hover,
+#header-carousel .carousel-control-prev:focus-visible,
+#header-carousel .carousel-control-next:focus-visible {
+    border-color: #f28c28;
+    background: rgba(242, 140, 40, .9);
+    opacity: 1;
+}
+
+#header-carousel .carousel-control-prev-icon,
+#header-carousel .carousel-control-next-icon {
+    width: 1rem;
+    height: 1rem;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #header-carousel .carousel-item,
+    #header-carousel .carousel-item > img.w-100,
+    #header-carousel .hero-button {
+        transition: none;
+    }
+
+    #header-carousel .carousel-item.active > img.w-100 {
+        transform: none;
+    }
+
+    #header-carousel .carousel-item.active .hero-eyebrow,
+    #header-carousel .carousel-item.active .carousel-school-logo,
+    #header-carousel .carousel-item.active .hero-title,
+    #header-carousel .carousel-item.active .hero-button {
+        animation: none;
+    }
+
+    #header-carousel .carousel-indicators [data-bs-target],
+    #header-carousel .carousel-control-prev,
+    #header-carousel .carousel-control-next {
+        transition: none;
+    }
+}
+
+/* ABOUT SECTION */
+#about {
+    overflow: hidden;
+}
+
+/* FOTO KEPALA SEKOLAH */
+.about-image-frame {
+    position: relative;
+    width: 100%;
+    max-width: 370px;
+    margin-inline: auto;
+    padding: 10px;
+    background: #1e3a5f;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .15);
+    z-index: 1;
+}
+
+.about-image {
+    display: block;
+    width: 100%;
+    max-height: 440px;
+    border: 5px solid #fff;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* DEKORASI FOTO */
+.about-image-decoration {
+    position: absolute;
+    right: -15px;
+    bottom: -15px;
+    z-index: -1;
+    width: 100px;
+    height: 100px;
+    border-radius: 15px;
+    background: #f28c28;
+}
+
+/* DESKRIPSI */
+.about-description {
+    line-height: 1.9;
+    text-align: justify;
+}
+
+/* BAGIAN 56 TAHUN */
+.about-highlight {
+    gap: 5px;
+}
+
+.about-years {
+    flex-shrink: 0;
+    min-width: 145px;
+    padding: 20px 22px;
+    border-radius: 12px;
+    background: #1e3a5f;
+    box-shadow: 0 8px 20px rgba(30, 58, 95, .15);
+}
+
+.about-points p {
+    margin-bottom: 12px;
+    color: #555;
+    font-size: 14px;
+}
+
+/* INFO CARD */
+.about-info-card {
+    height: 100%;
+    border: 1px solid #e5eaf0;
+    background: #f5f7fa;
+    transition: all .3s ease;
+}
+
+.about-info-card:hover {
+    transform: translateY(-5px);
+    border-color: #1e3a5f;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+}
+
+.about-info-icon {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #1e3a5f;
+    color: #fff;
+    font-size: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+    .about-image-frame {
+        max-width: 320px;
+    }
+
+    .about-image {
+        max-height: 380px;
+    }
+}
+
+@media (max-width: 576px) {
+    .about-image-frame {
+        max-width: 270px;
+    }
+
+    .about-image {
+        max-height: 330px;
+    }
+
+    .about-highlight {
+        align-items: flex-start !important;
+    }
+
+    .about-years {
+        min-width: 110px;
+        padding: 18px 12px;
+    }
+
+    .about-years h2 {
+        font-size: 36px;
+    }
+
+    .about-points p {
+        margin-bottom: 10px;
+        font-size: 12px;
+    }
+
+    #about h1 {
+        font-size: 28px;
+    }
+}
+
+.page-header {
+    background: linear-gradient(to right, rgba(2, 36, 91, 1) 0%, rgba(2, 36, 91, 0) 100%), url(../img/carousel-2.jpg) center center no-repeat;
+    background-size: cover;
+}
+
+.page-header .breadcrumb-item+.breadcrumb-item::before {
+    color: var(--light);
+}
+
+.page-header .breadcrumb-item,
+.page-header .breadcrumb-item a {
+    font-size: 18px;
+    color: var(--light);
+}
+
+
+/*** Facts ***/
+.facts {
+    position: relative;
+    margin: 6rem 0;
+    background: var(--dark);
+}
+
+.facts .border {
+    border-color: rgba(255, 255, 255, .1) !important;
+}
+
+.school-facts {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2rem, 5vw, 4rem) 0;
+    background: linear-gradient(125deg, #041a3a 0%, #02245b 58%, #0b397d 100%);
+    isolation: isolate;
+}
+
+.school-facts::before,
+.school-facts::after {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.school-facts::before {
+    top: -11rem;
+    right: -5rem;
+    width: 25rem;
+    height: 25rem;
+}
+
+.school-facts::after {
+    bottom: -16rem;
+    left: -9rem;
+    width: 32rem;
+    height: 32rem;
+}
+
+.school-facts-item {
+    display: flex;
+}
+
+.school-facts.is-observing .school-facts-item {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .65s ease, transform .65s cubic-bezier(.2, .75, .25, 1);
+    transition-delay: var(--facts-delay, 0ms);
+}
+
+.school-facts.is-observing .school-facts-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.school-facts-item:nth-child(1) {
+    --facts-delay: 60ms;
+}
+
+.school-facts-item:nth-child(2) {
+    --facts-delay: 140ms;
+}
+
+.school-facts-item:nth-child(3) {
+    --facts-delay: 220ms;
+}
+
+.school-facts-item:nth-child(4) {
+    --facts-delay: 300ms;
+}
+
+.school-facts-card {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 238px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 1.1rem;
+    padding: 1.5rem 1rem 1.7rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .035));
+    box-shadow: 0 .7rem 1.8rem rgba(0, 0, 0, .13);
+    text-align: center;
+    transition: transform .3s ease, border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
+}
+
+.school-facts-card::after {
+    position: absolute;
+    right: 50%;
+    bottom: 0;
+    width: 2.6rem;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: #f28c28;
+    content: "";
+    transform: translateX(50%);
+    transition: width .3s ease, background-color .3s ease;
+}
+
+.school-facts-icon {
+    display: inline-flex;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: .85rem;
+    border: 1px solid rgba(242, 140, 40, .42);
+    border-radius: 17px;
+    background: rgba(242, 140, 40, .12);
+    color: #ff9a37;
+    font-size: 1.45rem;
+    transition: transform .3s ease, color .3s ease, background-color .3s ease;
+}
+
+.school-facts-value {
+    margin: 0 0 .25rem;
+    color: #ff9a37;
+    font-size: clamp(2.2rem, 4vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.school-facts-label {
+    margin: 0;
+    color: rgba(255, 255, 255, .9);
+    font-size: .98rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+@media (hover: hover) {
+    .school-facts-card:hover {
+        transform: translateY(-7px);
+        border-color: rgba(242, 140, 40, .65);
+        background-color: rgba(255, 255, 255, .07);
+        box-shadow: 0 1.1rem 2.2rem rgba(0, 0, 0, .23);
+    }
+
+    .school-facts-card:hover::after {
+        width: 4.5rem;
+        background: #ffb05f;
+    }
+
+    .school-facts-card:hover .school-facts-icon {
+        transform: translateY(-2px) scale(1.08) rotate(-4deg);
+        border-color: #ff9a37;
+        background: #f28c28;
+        color: #05224c;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .school-facts-card {
+        min-height: 205px;
+        padding: 1.15rem .75rem 1.35rem;
+    }
+
+    .school-facts-icon {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+        margin-bottom: .7rem;
+        border-radius: 15px;
+        font-size: 1.25rem;
+    }
+
+    .school-facts-value {
+        font-size: clamp(1.9rem, 8vw, 2.45rem);
+    }
+
+    .school-facts-label {
+        font-size: .82rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .school-facts.is-observing .school-facts-item,
+    .school-facts-card,
+    .school-facts-card::after,
+    .school-facts-icon {
+        transition: none;
+    }
+
+    .school-facts.is-observing .school-facts-item {
+        opacity: 1;
+        transform: none;
+    }
+
+    .school-facts-card:hover {
+        transform: none;
+    }
+}
+
+
+/*** Features ***/
+.school-updates-section {
+    position: relative;
+    overflow: hidden;
+    background: #f6f8fb;
+}
+
+.school-updates-section::before {
+    position: absolute;
+    top: -12rem;
+    right: -9rem;
+    width: 28rem;
+    height: 28rem;
+    border: 1px solid rgba(2, 36, 91, .06);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.school-video-card {
+    position: relative;
+    z-index: 0;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid #e8edf4;
+    border-radius: 1.35rem;
+    background: #FFFFFF;
+    box-shadow: 0 1rem 2.5rem rgba(2, 36, 91, .12);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.school-video-card::before,
+.school-video-card::after {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+}
+
+.school-video-card::before {
+    top: -.55rem;
+    right: -.55rem;
+    width: 5.2rem;
+    height: 5.2rem;
+    border-radius: 1.1rem;
+    background: #f28c28;
+}
+
+.school-video-card::after {
+    bottom: -.55rem;
+    left: -.55rem;
+    width: 6rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    background: #02245B;
+}
+
+.school-video-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+.school-video-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    color: #02245B;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .075em;
+    text-transform: uppercase;
+}
+
+.school-video-label i {
+    color: #f28c28;
+    font-size: 1.1rem;
+}
+
+.school-video-tag {
+    border-radius: 999px;
+    padding: .35rem .7rem;
+    background: #eef3fa;
+    color: #405777;
+    font-size: .72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.school-video-frame {
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #FFFFFF;
+    border-radius: 1rem;
+    background: #061a3a;
+    box-shadow: 0 .45rem 1.2rem rgba(2, 36, 91, .16);
+}
+
+.school-intro-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #061a3a;
+    object-fit: contain;
+    transition: transform .6s ease;
+}
+
+.school-video-card:hover .school-intro-video {
+    transform: scale(1.015);
+}
+
+.school-updates-content {
+    position: relative;
+}
+
+.school-updates-eyebrow {
+    margin: 0 0 .65rem;
+    color: #d96f0b;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.school-updates-title {
+    max-width: 650px;
+    margin: 0;
+    color: #062b5b;
+    font-family: Rubik, "Open Sans", sans-serif;
+    font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.school-updates-accent {
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin: 1.1rem 0 1.25rem;
+    border-radius: 4px;
+    background: #f28c28;
+}
+
+.school-updates-description {
+    margin-bottom: 1.35rem;
+    color: #596a7f;
+    font-size: .98rem;
+    line-height: 1.8;
+}
+
+.school-facility-list {
+    margin-top: .15rem;
+}
+
+.school-facility-item {
+    height: 100%;
+    min-height: 100%;
+    padding: 1.1rem;
+    border: 1px solid #e6ebf2;
+    border-radius: .9rem;
+    background: #FFFFFF;
+    box-shadow: 0 .35rem 1rem rgba(2, 36, 91, .045);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.school-facility-icon {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: .8rem;
+    border: 1px solid rgba(242, 140, 40, .32);
+    border-radius: 13px;
+    background: #fff3e6;
+    color: #d96f0b;
+    font-size: 1.05rem;
+    transition: transform .25s ease, color .25s ease, background-color .25s ease;
+}
+
+.school-facility-item h3 {
+    margin: 0 0 .45rem;
+    color: #082d5e;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.school-facility-item p {
+    margin: 0;
+    color: #617185;
+    font-size: .84rem;
+    line-height: 1.65;
+}
+
+@media (hover: hover) {
+    .school-video-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 1.3rem 2.8rem rgba(2, 36, 91, .17);
+    }
+
+    .school-facility-item:hover {
+        transform: translateY(-4px);
+        border-color: rgba(242, 140, 40, .5);
+        box-shadow: 0 .75rem 1.5rem rgba(2, 36, 91, .1);
+    }
+
+    .school-facility-item:hover .school-facility-icon {
+        transform: translateY(-2px) scale(1.06);
+        background: #f28c28;
+        color: #082d5e;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .school-video-card {
+        padding: .85rem;
+        border-radius: 1.1rem;
+    }
+
+    .school-video-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .45rem;
+        margin-bottom: .8rem;
+    }
+
+    .school-video-label {
+        font-size: .75rem;
+    }
+
+    .school-video-tag {
+        margin-left: 1.65rem;
+        font-size: .68rem;
+    }
+
+    .school-updates-description {
+        font-size: .92rem;
+    }
+
+    .school-facility-item {
+        min-height: 0;
+        padding: 1rem;
+    }
+}
+
+.btn-play {
+    position: absolute;
+    top: 50%;
+    right: -30px;
+    transform: translateY(-50%);
+    display: block;
+    box-sizing: content-box;
+    width: 16px;
+    height: 26px;
+    border-radius: 100%;
+    border: none;
+    outline: none !important;
+    padding: 18px 20px 20px 28px;
+    background: var(--primary);
+}
+
+@media (max-width: 992px) {
+    .btn-play {
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.btn-play:before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    display: block;
+    width: 60px;
+    height: 60px;
+    background: var(--primary);
+    border-radius: 100%;
+    animation: pulse-border 1500ms ease-out infinite;
+}
+
+.btn-play:after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    display: block;
+    width: 60px;
+    height: 60px;
+    background: var(--primary);
+    border-radius: 100%;
+    transition: all 200ms;
+}
+
+.btn-play span {
+    display: block;
+    position: relative;
+    z-index: 3;
+    width: 0;
+    height: 0;
+    left: -1px;
+    border-left: 16px solid #FFFFFF;
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+}
+
+@keyframes pulse-border {
+    0% {
+        transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(-50%) translateY(-50%) translateZ(0) scale(2);
+        opacity: 0;
+    }
+}
+
+.school-video-intro {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(2, 36, 91, .72), rgba(2, 36, 91, .35));
+    opacity: 1;
+    transition: opacity .35s ease, visibility .35s ease;
+}
+
+.school-video-intro[hidden] {
+    display: none;
+}
+
+.school-video-intro.is-dismissed {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.school-video-intro .school-video-intro-button {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    display: flex;
+    width: 60px;
+    height: 60px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    transform: none;
+}
+
+.school-video-intro .school-video-intro-button::after,
+.school-video-intro .school-video-intro-button::before {
+    width: 60px;
+    height: 60px;
+}
+
+.school-video-intro .school-video-intro-button span {
+    left: 2px;
+    margin-right: 2px;
+}
+
+.school-video-intro .school-video-intro-button:hover {
+    filter: brightness(1.08);
+}
+
+.school-video-intro .school-video-intro-button:focus-visible {
+    outline: 3px solid #FFFFFF !important;
+    outline-offset: 4px;
+}
+
+.school-video-intro-label {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    color: #FFFFFF;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .7);
+}
+
+.school-video-error {
+    position: absolute;
+    right: 1rem;
+    bottom: 3rem;
+    left: 1rem;
+    color: #FFFFFF;
+    font-size: .875rem;
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .school-video-card,
+    .school-intro-video,
+    .school-facility-item,
+    .school-facility-icon {
+        transition: none;
+    }
+
+    .school-video-card:hover,
+    .school-facility-item:hover {
+        transform: none;
+    }
+
+    .school-video-intro {
+        transition: none;
+    }
+
+    .school-video-intro .btn-play::before {
+        animation: none;
+    }
+}
+
+.modal-video .modal-dialog {
+    position: relative;
+    max-width: 800px;
+    margin: 60px auto 0 auto;
+}
+
+.modal-video .modal-body {
+    position: relative;
+    padding: 0px;
+}
+
+.modal-video .close {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    right: 0px;
+    top: -30px;
+    z-index: 999;
+    font-size: 30px;
+    font-weight: normal;
+    color: #FFFFFF;
+    background: #000000;
+    opacity: 1;
+}
+
+
+/*** Service ***/
+.service-item {
+    position: relative;
+    margin: 65px 0 25px 0;
+    box-shadow: 0 0 45px rgba(0, 0, 0, .07);
+}
+
+.service-item .service-placeholder {
+    width: 100%;
+    min-height: 220px;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, rgba(2, 36, 91, .9), rgba(255, 94, 20, .6));
+}
+
+.service-item .service-placeholder-thumbnail {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+}
+
+.service-item .service-img {
+    position: absolute;
+    padding: 12px;
+    width: 130px;
+    height: 130px;
+    top: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #FFFFFF;
+    box-shadow: 0 0 45px rgba(0, 0, 0, .09);
+    z-index: 2;
+}
+
+.service-item .service-detail {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.service-item .service-title {
+    position: absolute;
+    padding: 65px 30px 25px 30px;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #FFFFFF;
+    transition: .5s;
+}
+
+.service-item:hover .service-title {
+    top: -100%;
+}
+
+.service-item .service-text {
+    position: absolute;
+    overflow: hidden;
+    padding: 65px 30px 25px 30px;
+    width: 100%;
+    height: 100%;
+    top: 100%;
+    left: 0;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background: rgba(2, 36, 91, .7);
+    transition: .5s;
+}
+
+.service-item:hover .service-text {
+    top: 0;
+}
+
+.service-item .service-text::before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100px;
+    top: -100%;
+    left: 0;
+    transform: skewY(-12deg);
+    background: #FFFFFF;
+    transition: .5s;
+}
+
+.service-item:hover .service-text::before {
+    top: -55px;
+}
+
+.service-item .btn {
+    position: absolute;
+    width: 130px;
+    height: 50px;
+    left: 50%;
+    bottom: -25px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary);
+    background: #FFFFFF;
+    border: none;
+    box-shadow: 0 0 45px rgba(0, 0, 0, .09);
+    z-index: 2;
+}
+
+.service-item .btn:hover {
+    color: #FFFFFF;
+    background: var(--primary);
+}
+
+#services .gallery-preview-card {
+    overflow: hidden;
+    border: 1px solid rgba(2, 36, 91, .08);
+    border-radius: .85rem;
+    background: #FFFFFF;
+    box-shadow: 0 .35rem 1.1rem rgba(2, 36, 91, .08);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#services .gallery-preview-card:hover,
+#services .gallery-preview-card:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 .75rem 1.5rem rgba(2, 36, 91, .15);
+}
+
+#services .gallery-preview-image-link {
+    display: block;
+    overflow: hidden;
+    background: var(--light);
+}
+
+#services .gallery-preview-image {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+#services .gallery-preview-placeholder {
+    display: flex;
+    width: 100%;
+    height: 170px;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(2, 36, 91, .92), rgba(255, 94, 20, .72));
+    color: #FFFFFF;
+    font-size: 2rem;
+}
+
+#services .gallery-preview-card:hover .gallery-preview-image {
+    transform: scale(1.04);
+}
+
+#services .gallery-preview-body {
+    display: flex;
+    min-height: 158px;
+    flex-direction: column;
+    padding: 1rem 1.15rem 1.1rem;
+}
+
+#services .gallery-preview-count {
+    margin-bottom: .45rem;
+    color: var(--primary);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+#services .gallery-preview-title {
+    margin-bottom: .45rem;
+    color: var(--dark);
+    line-height: 1.3;
+}
+
+#services .gallery-preview-description {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-bottom: .8rem;
+    color: var(--secondary);
+    font-size: .9rem;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+#services .gallery-preview-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .15rem;
+    margin-top: auto;
+    color: var(--primary);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#services .gallery-preview-link i {
+    transition: transform .2s ease;
+}
+
+#services .gallery-preview-link:hover i {
+    transform: translateX(3px);
+}
+
+#services .gallery-preview-card a:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #services .gallery-preview-card,
+    #services .gallery-preview-image,
+    #services .gallery-preview-link i {
+        transition: none;
+    }
+
+    #services .gallery-preview-card:hover,
+    #services .gallery-preview-card:focus-within {
+        transform: none;
+    }
+}
+
+
+/*** Project ***/
+.project-carousel {
+    position: relative;
+    background: var(--dark);
+}
+
+.project-item {
+    position: relative;
+    display: block;
+}
+
+.project-item img {
+    transition: .5s;
+}
+
+.project-item .program-image {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.program-detail-image {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.project-item:hover img,
+.project-carousel .owl-item.center img {
+    margin-top: -60px;
+}
+
+.project-item .project-title {
+    position: absolute;
+    padding: 0 15px;
+    width: 100%;
+    height: 80px;
+    bottom: -110px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--dark);
+    transition: .5s;
+}
+
+.project-item:hover .project-title,
+.project-carousel .owl-item.center .project-title  {
+    bottom: -60px;
+}
+
+.project-item .project-title::before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 30px;
+    top: -15px;
+    left: 0;
+    transform: skewY(-5deg);
+    background: var(--dark);
+    transition: .5s;
+}
+
+#projects .program-carousel .program-card {
+    overflow: hidden;
+    border-radius: .75rem;
+    background: var(--dark);
+    box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .25);
+}
+
+#projects .program-carousel .program-card .program-image {
+    display: block;
+    margin-top: 0;
+    transition: transform .5s ease;
+}
+
+#projects .program-carousel .program-card:hover .program-image,
+#projects .program-carousel .owl-item.center .program-card .program-image {
+    transform: scale(1.05);
+}
+
+#projects .program-carousel .program-card .project-title {
+    bottom: 0;
+    height: auto;
+    min-height: 4.5rem;
+    padding: 1.5rem .75rem .75rem;
+    align-items: flex-end;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .85));
+    transition: none;
+}
+
+#projects .program-carousel .program-card .project-title::before {
+    display: none;
+}
+
+#projects .program-carousel .program-card .project-title h5 {
+    line-height: 1.35;
+}
+
+.project-carousel .owl-nav {
+    position: absolute;
+    width: 100%;
+    height: 45px;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    transition: .5s;
+    opacity: 0;
+    z-index: 1;
+}
+
+.project-carousel:hover .owl-nav {
+    opacity: 1;
+}
+
+.project-carousel .owl-nav .owl-prev,
+.project-carousel .owl-nav .owl-next {
+    margin: 0 30px;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    background: var(--primary);
+    border-radius: 45px;
+    font-size: 22px;
+    transition: .5s;
+}
+
+#projects .program-reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
+}
+
+#projects.program-reveal-ready .program-reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(.98);
+}
+
+#projects.program-reveal-ready .program-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+#projects.program-reveal-ready .program-title {
+    transition-delay: .12s;
+}
+
+#projects.program-reveal-ready .program-carousel-reveal.is-visible {
+    transition-delay: .18s;
+}
+
+#projects .program-carousel {
+    padding: .5rem 1rem 1.75rem;
+}
+
+#projects .program-carousel .program-card {
+    isolation: isolate;
+    border-radius: 1rem;
+    background: var(--dark);
+    box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .24);
+    transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s ease;
+}
+
+#projects .program-carousel .program-card:hover,
+#projects .program-carousel .program-card:focus-visible {
+    z-index: 1;
+    transform: translateY(-7px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, .36);
+}
+
+#projects .program-carousel .program-card:active {
+    transform: translateY(-2px) scale(.99);
+}
+
+#projects .program-carousel .program-card:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+#projects .program-carousel .program-card .program-image {
+    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+
+#projects .program-carousel .program-card:hover .program-image,
+#projects .program-carousel .program-card:focus-visible .program-image,
+#projects .program-carousel .owl-item.center .program-card .program-image {
+    transform: scale(1.07);
+}
+
+#projects .program-carousel .program-card .project-title {
+    min-height: 6rem;
+    padding: 2rem 1.25rem 1rem 2.6rem;
+    justify-content: flex-start;
+    background: linear-gradient(180deg, transparent 0%, rgba(2, 36, 91, .3) 26%, rgba(2, 36, 91, .96) 100%);
+}
+
+#projects .program-carousel .program-card .project-title::before {
+    display: block;
+    top: auto;
+    bottom: 1rem;
+    left: 1.25rem;
+    width: 3px;
+    height: 1.25rem;
+    transform: none;
+    background: var(--primary);
+    transition: height .3s ease;
+}
+
+#projects .program-carousel .program-card .project-title::after {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.15rem;
+    color: var(--primary);
+    content: "\f061";
+    font-family: "Font Awesome 5 Free";
+    font-size: .9rem;
+    font-weight: 900;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+#projects .program-carousel .program-card .project-title h5 {
+    transform: translateY(7px);
+    transition: transform .35s ease;
+}
+
+#projects .program-carousel .program-card:hover .project-title h5,
+#projects .program-carousel .program-card:focus-visible .project-title h5,
+#projects .program-carousel .owl-item.center .program-card .project-title h5 {
+    transform: translateY(0);
+}
+
+#projects .program-carousel .program-card:hover .project-title::before,
+#projects .program-carousel .program-card:focus-visible .project-title::before,
+#projects .program-carousel .owl-item.center .program-card .project-title::before {
+    height: 1.8rem;
+}
+
+#projects .program-carousel .program-card:hover .project-title::after,
+#projects .program-carousel .program-card:focus-visible .project-title::after,
+#projects .program-carousel .owl-item.center .program-card .project-title::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+#projects .program-carousel .owl-nav {
+    opacity: 1;
+    pointer-events: none;
+}
+
+#projects .program-carousel .owl-nav .owl-prev,
+#projects .program-carousel .owl-nav .owl-next {
+    width: 42px;
+    height: 42px;
+    margin: 0 .5rem;
+    border: 1px solid rgba(255, 255, 255, .75);
+    background: var(--dark);
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .25);
+    font-size: 1rem;
+    pointer-events: auto;
+    transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+#projects .program-carousel .owl-nav .owl-prev:hover,
+#projects .program-carousel .owl-nav .owl-next:hover {
+    transform: scale(1.08);
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+#projects .program-carousel .owl-dots {
+    display: flex;
+    justify-content: center;
+    gap: .4rem;
+    margin-top: 1rem;
+}
+
+#projects .program-carousel .owl-dots .owl-dot span {
+    width: 9px;
+    height: 9px;
+    margin: 4px;
+    background: rgba(255, 255, 255, .4);
+    transition: width .25s ease, background-color .25s ease;
+}
+
+#projects .program-carousel .owl-dots .owl-dot.active span,
+#projects .program-carousel .owl-dots .owl-dot:hover span {
+    width: 24px;
+    background: var(--primary);
+}
+
+@media (max-width: 575.98px) {
+    #projects .program-carousel {
+        padding-right: .75rem;
+        padding-left: .75rem;
+    }
+
+    #projects .program-carousel .owl-nav .owl-prev,
+    #projects .program-carousel .owl-nav .owl-next {
+        width: 36px;
+        height: 36px;
+        margin: 0 .25rem;
+    }
+
+    #projects .program-carousel .program-card .project-title {
+        min-height: 5.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #projects .program-reveal,
+    #projects .program-carousel .program-card,
+    #projects .program-carousel .program-image,
+    #projects .program-carousel .project-title h5,
+    #projects .program-carousel .project-title::before,
+    #projects .program-carousel .project-title::after,
+    #projects .program-carousel .owl-nav .owl-prev,
+    #projects .program-carousel .owl-nav .owl-next,
+    #projects .program-carousel .owl-dots .owl-dot span {
+        transition: none;
+    }
+
+    #projects.program-reveal-ready .program-reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    #projects .program-carousel .program-card:hover,
+    #projects .program-carousel .program-card:focus-visible,
+    #projects .program-carousel .program-card:active {
+        transform: none;
+    }
+
+    #projects .program-carousel .program-card:hover .program-image,
+    #projects .program-carousel .program-card:focus-visible .program-image,
+    #projects .program-carousel .owl-item.center .program-card .program-image {
+        transform: none;
+    }
+
+    #projects .program-carousel .program-card .project-title h5 {
+        transform: none;
+    }
+}
+
+
+/*** Student Organizations ***/
+.organization-reveal {
+    transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
+}
+
+.organization-reveal-ready .organization-reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+}
+
+.organization-reveal-ready .organization-banner-frame.organization-reveal {
+    transform: translate3d(32px, 0, 0) scale(.96);
+}
+
+.organization-reveal-ready .organization-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.organization-reveal-ready .organization-kicker {
+    transition-delay: 0s;
+}
+
+.organization-reveal-ready .organization-title {
+    transition-delay: .1s;
+}
+
+.organization-reveal-ready .organization-description,
+.organization-reveal-ready .organization-banner-frame {
+    transition-delay: .2s;
+}
+
+.organization-reveal-ready .organization-card-reveal:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.organization-reveal-ready .organization-card-reveal:nth-child(2) {
+    transition-delay: .12s;
+}
+
+.organization-reveal-ready .organization-card-reveal:nth-child(3) {
+    transition-delay: .24s;
+}
+
+.organization-reveal-ready .organization-card-reveal:nth-child(4) {
+    transition-delay: .36s;
+}
+
+.organization-reveal-ready .organization-card-reveal:nth-child(5) {
+    transition-delay: .48s;
+}
+
+.organization-banner {
+    display: block;
+    aspect-ratio: 16 / 9;
+    max-height: 320px;
+    min-height: 220px;
+    border-radius: .75rem;
+    object-fit: cover;
+    box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .12);
+    transform: scale(1.06);
+    transition: transform 1.4s cubic-bezier(.2, .7, .2, 1);
+}
+
+.organization-banner-frame {
+    overflow: hidden;
+    border-radius: .75rem;
+}
+
+.organization-banner-frame.is-visible .organization-banner {
+    transform: scale(1);
+}
+
+.organization-banner-frame:hover .organization-banner {
+    transform: scale(1.04);
+}
+
+.organization-card {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-top: 3px solid var(--primary);
+    color: var(--dark);
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .35s ease;
+}
+
+.organization-card:hover {
+    transform: translateY(-7px) scale(1.02);
+    border-color: #003b80;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, .14) !important;
+}
+
+.organization-icon {
+    display: inline-flex;
+    width: 4rem;
+    height: 4rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 89, 190, .1);
+    color: var(--primary);
+    font-size: 1.5rem;
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), color .35s ease, background-color .35s ease;
+}
+
+.organization-card:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+.organization-gallery-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: .5rem;
+    background: #f8f9fa;
+    object-fit: contain;
+}
+
+.organization-gallery-empty {
+    color: #6c757d;
+}
+
+.organization-gallery-empty i {
+    display: block;
+    font-size: 2.5rem;
+}
+
+.organization-documentation-hint {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: var(--primary);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.organization-documentation-hint i {
+    transition: transform .25s ease;
+}
+
+.organization-card:hover .organization-documentation-hint i {
+    transform: translateX(4px);
+}
+
+.organization-card:hover .organization-icon {
+    transform: scale(1.1) rotate(5deg);
+    color: #FFFFFF;
+    background: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .organization-reveal,
+    .organization-banner,
+    .organization-card,
+    .organization-icon,
+    .organization-documentation-hint i {
+        transition: none;
+    }
+
+    .organization-reveal-ready .organization-reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .organization-banner {
+        transform: none;
+    }
+
+    .organization-card:hover {
+        transform: none;
+    }
+
+    .organization-card:hover .organization-icon,
+    .organization-banner-frame:hover .organization-banner {
+        transform: none;
+    }
+}
+
+
+/*** Testimonial ***/
+.testimonial-carousel::before {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+    z-index: 1;
+}
+
+.testimonial-carousel::after {
+    position: absolute;
+    content: "";
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(to left, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .testimonial-carousel::before,
+    .testimonial-carousel::after {
+        width: 200px;
+    }
+}
+
+@media (min-width: 992px) {
+    .testimonial-carousel::before,
+    .testimonial-carousel::after {
+        width: 300px;
+    }
+}
+
+.testimonial-carousel .owl-nav {
+    position: absolute;
+    width: 350px;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    opacity: 0;
+    transition: .5s;
+    z-index: 1;
+}
+
+.testimonial-carousel:hover .owl-nav {
+    width: 300px;
+    opacity: 1;
+}
+
+.testimonial-carousel .owl-nav .owl-prev,
+.testimonial-carousel .owl-nav .owl-next {
+    position: relative;
+    color: var(--primary);
+    font-size: 45px;
+    transition: .5s;
+}
+
+.testimonial-carousel .owl-nav .owl-prev:hover,
+.testimonial-carousel .owl-nav .owl-next:hover {
+    color: var(--dark);
+}
+
+.testimonial-carousel .testimonial-img img {
+    width: 100px;
+    height: 100px;
+}
+
+.testimonial-carousel .testimonial-img .btn-square {
+    position: absolute;
+    bottom: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.testimonial-carousel .owl-item .testimonial-text {
+    margin-bottom: 30px;
+    box-shadow: 0 0 45px rgba(0, 0, 0, .08);
+    transform: scale(.8);
+    transition: .5s;
+}
+
+.testimonial-carousel .owl-item.center .testimonial-text {
+    transform: scale(1);
+}
+
+
+/*** Footer ***/
+.footer {
+    color: #B0B9AE;
+}
+
+.footer .btn.btn-link {
+    display: block;
+    margin-bottom: 5px;
+    padding: 0;
+    text-align: left;
+    color: #B0B9AE;
+    font-weight: normal;
+    text-transform: capitalize;
+    transition: .3s;
+}
+
+.footer .btn.btn-link::before {
+    position: relative;
+    content: "\f105";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-right: 10px;
+}
+
+.footer .btn.btn-link:hover {
+    color: var(--light);
+    letter-spacing: 1px;
+    box-shadow: none;
+}
+
+.copyright {
+    color: #B0B9AE;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+/* Mobile layout refinements */
+@media (max-width: 575.98px) {
+    html,
+    body {
+        overflow-x: hidden;
+    }
+
+    .container,
+    .container-xxl {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .school-navbar-inner {
+        min-height: 64px;
+        padding-right: .75rem;
+        padding-left: .75rem;
+    }
+
+    .school-navbar .school-navbar-brand {
+        max-width: calc(100% - 56px);
+        gap: .55rem;
+    }
+
+    .school-brand-icon {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+        border-radius: 10px;
+        font-size: 1.05rem;
+    }
+
+    .school-brand-copy strong {
+        font-size: .78rem;
+        letter-spacing: 0;
+    }
+
+    .school-brand-copy small {
+        font-size: .58rem;
+        letter-spacing: .055em;
+    }
+
+    .school-navbar .school-navbar-toggler {
+        width: 40px;
+        height: 40px;
+    }
+
+    .school-navbar .navbar-collapse {
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+        background: rgba(2, 36, 91, .98);
+    }
+
+    #home {
+        margin-bottom: 1.5rem !important;
+    }
+
+    #header-carousel .carousel-item {
+        height: clamp(27rem, 68vh, 32rem);
+        min-height: 27rem;
+    }
+
+    #header-carousel .carousel-caption {
+        align-items: center;
+        padding: 2.5rem 0 3.75rem;
+        background:
+            linear-gradient(90deg, rgba(2, 20, 45, .96), rgba(2, 36, 91, .72)),
+            linear-gradient(0deg, rgba(2, 20, 45, .4), transparent);
+    }
+
+    #header-carousel .carousel-caption .container {
+        padding-right: 1.25rem;
+        padding-left: 1.25rem;
+    }
+
+    .carousel-title-group {
+        flex-direction: row;
+        align-items: center;
+        gap: .75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    #header-carousel .carousel-item img.carousel-school-logo {
+        flex-basis: 3.5rem;
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    .hero-eyebrow {
+        margin-bottom: .65rem;
+        font-size: .72rem;
+    }
+
+    #header-carousel .hero-title {
+        font-size: clamp(1.55rem, 7vw, 2rem);
+        line-height: 1.12;
+    }
+
+    .hero-actions {
+        gap: .6rem;
+    }
+
+    #header-carousel .hero-button {
+        min-height: 44px;
+        padding: .65rem .85rem;
+        font-size: .82rem;
+    }
+
+    #header-carousel .carousel-control-prev,
+    #header-carousel .carousel-control-next {
+        bottom: .55rem;
+        width: 38px;
+        height: 38px;
+    }
+
+    #header-carousel .carousel-indicators {
+        bottom: .75rem;
+    }
+
+    #about {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    #about h1 {
+        font-size: 1.75rem;
+        line-height: 1.25;
+    }
+
+    .about-description {
+        text-align: left;
+        line-height: 1.75;
+    }
+
+    .about-highlight {
+        align-items: stretch;
+    }
+
+    .about-years {
+        min-width: 112px;
+        padding: 16px 12px;
+    }
+
+    .about-years h2 {
+        font-size: 2.5rem;
+    }
+
+    .about-points {
+        margin-left: 1rem !important;
+    }
+
+    .about-points p {
+        margin-bottom: 8px;
+        font-size: .82rem;
+    }
+
+    .school-facts {
+        margin-top: 1.5rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    #projects {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    #projects h1,
+    #organizations h1 {
+        font-size: 1.75rem;
+        line-height: 1.25;
+    }
+
+    #organizations {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    #organizations .organization-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .organization-card {
+        min-height: auto;
+    }
+
+    .copyright {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .back-to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (max-width: 360px) {
+    .school-brand-copy strong {
+        font-size: .72rem;
+    }
+
+    .school-brand-copy small {
+        font-size: .54rem;
+    }
+
+    #header-carousel .hero-title {
+        font-size: 1.45rem;
+    }
+
+    .carousel-title-group {
+        gap: .55rem;
+    }
+
+    #header-carousel .carousel-item img.carousel-school-logo {
+        flex-basis: 3rem;
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .hero-actions {
+        align-items: stretch;
+    }
+
+    #header-carousel .hero-button {
+        flex: 1 1 calc(50% - .3rem);
+        padding-right: .55rem;
+        padding-left: .55rem;
+    }
+
+    .about-years {
+        min-width: 104px;
+    }
+}
+
+/* Cross-page responsive defaults */
+img,
+video,
+canvas,
+iframe {
+    max-width: 100%;
+}
+
+.card,
+.card-img,
+.card-img-top,
+.card-img-bottom {
+    min-width: 0;
+}
+
+.table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+    min-width: 640px;
+}
+
+.form-control,
+.form-select,
+.input-group {
+    min-width: 0;
+}
+
+.text-break,
+.small,
+.card-title,
+.card-text {
+    overflow-wrap: anywhere;
+}
+
+.footer .row {
+    row-gap: 1.75rem;
+}
+
+@media (max-width: 991.98px) {
+    .footer {
+        margin-top: 2.5rem !important;
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    .footer .container {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+    }
+
+    main.container-fluid .container,
+    main.container-fluid .container-xxl {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .dashboard-main .container {
+        max-width: 100%;
+        padding: 1.25rem 1rem !important;
+    }
+
+    .dashboard-topbar {
+        min-height: 64px !important;
+        padding: .65rem 1rem !important;
+    }
+
+    .dashboard-topbar-heading small,
+    .dashboard-topbar-user > span:last-child {
+        display: none;
+    }
+
+    .dashboard-topbar-user {
+        gap: .4rem !important;
+    }
+
+    .dashboard-topbar-avatar {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .dashboard-main .display-6 {
+        font-size: 1.65rem;
+    }
+
+    .dashboard-main .input-group {
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+
+    .dashboard-main .input-group > .form-control {
+        width: 100%;
+        border-radius: .375rem !important;
+    }
+
+    .dashboard-main .input-group > .btn,
+    .dashboard-main .input-group > a {
+        flex: 1 1 auto;
+    }
+
+    .card-footer .d-flex,
+    .table-responsive .d-flex {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .footer .container {
+        padding-right: 1.25rem;
+        padding-left: 1.25rem;
+    }
+
+    .footer h5 {
+        margin-bottom: 1rem !important;
+    }
+
+    .footer .btn.btn-link {
+        display: inline-block;
+        width: calc(50% - .5rem);
+        margin-bottom: .7rem;
+    }
+
+    .footer .position-relative input {
+        padding-right: 5.25rem !important;
+    }
+
+    .copyright {
+        font-size: .82rem;
+    }
+
+    .copyright p {
+        margin-bottom: .75rem;
+    }
+
+    .auth-layout .container,
+    main.container-fluid .container {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .card-header,
+    .card-body,
+    .card-footer {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .col-form-label {
+        text-align: left !important;
+    }
+
+    form .offset-md-4,
+    form .offset-md-6,
+    form .offset-lg-4 {
+        margin-left: 0;
+    }
+
+    form .row.mb-0,
+    form .row.mb-3 {
+        width: 100%;
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    form .row.mb-0 > [class*="col-"],
+    form .row.mb-3 > [class*="col-"] {
+        width: 100%;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .dashboard-main .card {
+        border-radius: .75rem;
+    }
+
+    .dashboard-main .table-responsive {
+        border-radius: .75rem;
+    }
+
+    .dashboard-main .table-responsive table {
+        min-width: 560px;
+    }
+
+    .dashboard-topbar-heading strong {
+        max-width: 150px;
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .dashboard-main .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .dashboard-main .container {
+        max-width: 100%;
+        padding: 2rem 1.5rem !important;
+    }
+
+    .dashboard-main [class*="col-md-"] {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 991.98px) and (orientation: landscape) {
+    #header-carousel .carousel-item {
+        height: 24rem;
+        min-height: 24rem;
+    }
+
+    #header-carousel .carousel-caption {
+        align-items: center;
+        padding-top: 1.5rem;
+        padding-bottom: 3.25rem;
+    }
+
+    .carousel-title-group {
+        margin-bottom: .75rem;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN - WEBSITE SEKOLAH
+   Tema: Biru Tua dan Orange
+   Tempelkan di bagian paling bawah file CSS utama.
+========================================================= */
+
+/* 1. PENGATURAN GLOBAL */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+.container,
+.container-fluid {
+    max-width: 100%;
+}
+
+section,
+#about,
+#features,
+#services,
+#projects,
+#organizations,
+#testimonials {
+    overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    overflow-wrap: break-word;
+}
+
+button,
+.btn,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 2. NAVBAR */
+.school-navbar {
+    width: 100%;
+}
+
+.school-navbar-inner {
+    min-height: 72px;
+    padding-right: 1rem;
+    padding-left: 1rem;
+}
+
+.school-navbar .school-navbar-brand {
+    min-width: 0;
+    gap: .6rem;
+}
+
+.school-brand-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+}
+
+.school-brand-copy {
+    min-width: 0;
+}
+
+.school-brand-copy strong {
+    font-size: .95rem;
+}
+
+.school-brand-copy small {
+    font-size: .68rem;
+}
+
+.school-navbar .school-navbar-toggler {
+    flex-shrink: 0;
+}
+
+.school-navbar .navbar-collapse {
+    max-height: calc(100vh - 75px);
+    overflow-y: auto;
+}
+
+.school-navbar .school-navbar-nav {
+    align-items: stretch;
+}
+
+.school-navbar .navbar-nav .nav-link {
+    padding: .8rem .5rem;
+}
+
+.school-navbar .navbar-nav .nav-link::before {
+    bottom: .35rem;
+}
+
+.school-navbar .school-dropdown-menu {
+    width: 100%;
+    min-width: 0;
+}
+
+.school-navbar-actions {
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.school-navbar .school-auth-button {
+    min-height: 42px;
+}
+
+/* 3. HERO / SLIDER */
+#header-carousel {
+    width: 100%;
+    overflow: hidden;
+}
+
+#header-carousel .carousel-item {
+    height: clamp(450px, 75vh, 760px);
+    min-height: 450px;
+}
+
+#header-carousel .carousel-caption {
+    padding: 2rem 5rem;
+}
+
+#header-carousel .carousel-caption .container {
+    width: 100%;
+}
+
+#header-carousel .carousel-caption .col-lg-10 {
+    max-width: 900px;
+}
+
+.carousel-title-group {
+    gap: 1.2rem;
+}
+
+#header-carousel .hero-title {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    line-height: 1.12;
+}
+
+#header-carousel .carousel-item img.carousel-school-logo {
+    width: 90px;
+    height: 90px;
+    flex-basis: 90px;
+}
+
+.hero-eyebrow {
+    font-size: .95rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+#header-carousel .hero-button {
+    min-height: 46px;
+    padding: .75rem 1.2rem;
+}
+
+#header-carousel .carousel-control-prev,
+#header-carousel .carousel-control-next {
+    width: 44px;
+    height: 44px;
+}
+
+/* 4. ABOUT / PROFIL SEKOLAH */
+#about {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.about-image-frame {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 1.5rem;
+}
+
+.about-image {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.about-description {
+    font-size: .95rem;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.about-highlight {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.about-years {
+    min-width: 120px;
+}
+
+.about-points {
+    min-width: 0;
+    flex: 1;
+}
+
+.about-info-card {
+    height: 100%;
+}
+
+/* 5. STATISTIK SEKOLAH */
+.school-facts {
+    padding: 3rem 0;
+}
+
+.school-facts-item {
+    height: 100%;
+}
+
+.school-facts-card {
+    min-height: 210px;
+    height: 100%;
+    padding: 1.25rem .8rem;
+}
+
+.school-facts-value {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+.school-facts-label {
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
+/* 6. VIDEO DAN FASILITAS SEKOLAH */
+.school-updates-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.school-video-card {
+    width: 100%;
+    padding: 1rem;
+}
+
+.school-video-frame {
+    width: 100%;
+}
+
+.school-intro-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+.school-updates-title {
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    line-height: 1.25;
+}
+
+.school-updates-description {
+    font-size: .95rem;
+    line-height: 1.8;
+}
+
+.school-facility-list {
+    width: 100%;
+}
+
+.school-facility-item {
+    height: 100%;
+    min-height: 0;
+    padding: 1rem;
+}
+
+.school-facility-item h3 {
+    font-size: .98rem;
+}
+
+.school-facility-item p {
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+/* 7. LAYANAN DAN GALERI */
+#services {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+#services .gallery-preview-card {
+    width: 100%;
+    height: 100%;
+}
+
+#services .gallery-preview-image,
+#services .gallery-preview-placeholder {
+    width: 100%;
+    height: 190px;
+}
+
+#services .gallery-preview-body {
+    min-height: 145px;
+    padding: 1rem;
+}
+
+#services .gallery-preview-title {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+#services .gallery-preview-description {
+    font-size: .88rem;
+    line-height: 1.6;
+}
+
+/* Kartu layanan bawaan */
+.service-item {
+    margin-top: 60px;
+    margin-bottom: 35px;
+}
+
+.service-item .service-title,
+.service-item .service-text {
+    padding-right: 1rem;
+    padding-left: 1rem;
+}
+
+/* 8. PROGRAM SEKOLAH */
+#projects {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.program-heading {
+    max-width: 100%;
+}
+
+.program-title {
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    line-height: 1.25;
+}
+
+.program-carousel {
+    width: 100%;
+    overflow: hidden;
+}
+
+.program-card {
+    width: 100%;
+    overflow: hidden;
+}
+
+.project-item {
+    width: 100%;
+    overflow: hidden;
+}
+
+.project-item img,
+.project-item .program-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.project-item .project-title {
+    padding: 0 1rem;
+    font-size: .95rem;
+}
+
+/* 9. ORGANISASI SEKOLAH */
+#organizations {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.organization-banner-frame {
+    width: 100%;
+    overflow: hidden;
+}
+
+.organization-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.organization-card {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+
+.organization-icon {
+    flex-shrink: 0;
+}
+
+.organization-documentation-hint {
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+.organization-gallery-page {
+    width: 100%;
+}
+
+.organization-gallery-item {
+    width: 100%;
+    overflow: hidden;
+}
+
+.organization-gallery-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 10. TESTIMONI */
+#testimonials {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.testimonial-carousel {
+    width: 100%;
+    overflow: hidden;
+}
+
+.testimonial-text {
+    font-size: .95rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.testimonial-img {
+    max-width: 100%;
+    object-fit: cover;
+}
+
+.testimonial-carousel .owl-nav {
+    display: flex;
+    justify-content: center;
+    gap: .75rem;
+}
+
+/* 11. FOOTER */
+.footer {
+    width: 100%;
+    overflow: hidden;
+}
+
+.footer .container {
+    max-width: 100%;
+}
+
+.footer p,
+.footer a {
+    overflow-wrap: anywhere;
+}
+
+.footer .row {
+    row-gap: 1.5rem;
+}
+
+.copyright {
+    padding: 1rem 0;
+    text-align: center;
+}
+
+/* 12. FORM DAN TABEL */
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    font-size: 16px;
+}
+
+textarea.form-control {
+    min-height: 110px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+    min-width: 600px;
+}
+
+/* 13. MODAL VIDEO */
+.modal-video .modal-dialog {
+    width: auto;
+    max-width: calc(100% - 2rem);
+    margin: 3rem auto 1rem;
+}
+
+.modal-video .modal-body {
+    width: 100%;
+}
+
+.modal-video video,
+.modal-video iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* 14. TOMBOL BACK TO TOP */
+.back-to-top {
+    right: 15px;
+    bottom: 15px;
+    z-index: 999;
+}
+
+/* =========================================================
+   TABLET: 576px - 991px
+========================================================= */
+@media (min-width: 576px) and (max-width: 991.98px) {
+
+    .school-navbar-inner {
+        min-height: 72px;
+    }
+
+    #header-carousel .carousel-item {
+        height: 580px;
+        min-height: 500px;
+    }
+
+    #header-carousel .carousel-caption {
+        padding: 2rem 4rem;
+    }
+
+    #header-carousel .hero-title {
+        font-size: clamp(2.5rem, 6vw, 3.8rem);
+    }
+
+    #header-carousel .carousel-item img.carousel-school-logo {
+        width: 75px;
+        height: 75px;
+        flex-basis: 75px;
+    }
+
+    .about-image-frame {
+        max-width: 300px;
+    }
+
+    .school-facts-card {
+        min-height: 190px;
+    }
+
+    .school-facility-item {
+        padding: 1rem;
+    }
+
+    #services .gallery-preview-image,
+    #services .gallery-preview-placeholder {
+        height: 170px;
+    }
+
+    .organization-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* =========================================================
+   MOBILE: MAKSIMAL 575px
+========================================================= */
+@media (max-width: 575.98px) {
+
+    /* GLOBAL */
+    body {
+        font-size: 14px;
+    }
+
+    .container,
+    .container-fluid {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .row {
+        --bs-gutter-x: 1.25rem;
+        --bs-gutter-y: 1.25rem;
+    }
+
+    section,
+    #about,
+    #features,
+    #services,
+    #projects,
+    #organizations,
+    #testimonials {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        line-height: 1.25;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        line-height: 1.3;
+    }
+
+    h3 {
+        font-size: 1.15rem;
+    }
+
+    p {
+        line-height: 1.7;
+    }
+
+    /* NAVBAR */
+    .school-navbar-inner {
+        min-height: 65px;
+        padding-right: .75rem;
+        padding-left: .75rem;
+    }
+
+    .school-navbar .school-navbar-brand {
+        gap: .5rem;
+    }
+
+    .school-brand-icon {
+        width: 37px;
+        height: 37px;
+        flex-basis: 37px;
+        border-radius: 10px;
+        font-size: 1.1rem;
+    }
+
+    .school-brand-copy strong {
+        font-size: .82rem;
+    }
+
+    .school-brand-copy small {
+        font-size: .58rem;
+        letter-spacing: .04em;
+    }
+
+    .school-navbar .school-navbar-toggler {
+        width: 40px;
+        height: 38px;
+    }
+
+    .school-navbar .navbar-collapse {
+        padding: .5rem .25rem 1rem;
+    }
+
+    .school-navbar .navbar-nav .nav-link {
+        padding: .7rem .5rem;
+        font-size: .9rem;
+    }
+
+    .school-navbar-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        width: 100%;
+        margin-top: .5rem;
+    }
+
+    .school-navbar .school-auth-button {
+        width: 100%;
+    }
+
+    /* HERO */
+    #header-carousel .carousel-item {
+        height: 530px;
+        min-height: 480px;
+    }
+
+    #header-carousel .carousel-item > img.w-100 {
+        object-position: center;
+    }
+
+    #header-carousel .carousel-caption {
+        align-items: center;
+        padding: 1.5rem 1rem 4.5rem;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(2, 20, 45, .94),
+                rgba(2, 36, 91, .78)
+            );
+        text-align: left;
+    }
+
+    #header-carousel .carousel-caption::before {
+        width: 4px;
+        height: 120px;
+    }
+
+    #header-carousel .carousel-caption::after {
+        right: -5rem;
+        bottom: -8rem;
+        width: 15rem;
+    }
+
+    #header-carousel .carousel-caption .container {
+        padding-right: .75rem;
+        padding-left: .75rem;
+    }
+
+    .hero-eyebrow {
+        margin-bottom: .65rem;
+        font-size: .75rem;
+        letter-spacing: .12em;
+    }
+
+    .carousel-title-group {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .75rem;
+        margin-bottom: 1.2rem;
+    }
+
+    #header-carousel .carousel-item img.carousel-school-logo {
+        width: 65px;
+        height: 65px;
+        flex-basis: 65px;
+        border-width: 2px;
+    }
+
+    #header-carousel .hero-title {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+        line-height: 1.12;
+        letter-spacing: -.025em;
+    }
+
+    .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: .65rem;
+    }
+
+    #header-carousel .hero-button {
+        width: 100%;
+        min-height: 45px;
+        padding: .7rem 1rem;
+        font-size: .85rem;
+    }
+
+    #header-carousel .carousel-control-prev,
+    #header-carousel .carousel-control-next {
+        top: auto;
+        bottom: .8rem;
+        width: 35px;
+        height: 35px;
+        transform: none;
+    }
+
+    #header-carousel .carousel-control-prev {
+        left: .7rem;
+    }
+
+    #header-carousel .carousel-control-next {
+        right: .7rem;
+    }
+
+    #header-carousel .carousel-indicators {
+        bottom: 1rem;
+        gap: .25rem;
+    }
+
+    #header-carousel .carousel-indicators [data-bs-target] {
+        width: 13px;
+        height: 3px;
+    }
+
+    #header-carousel .carousel-indicators .active {
+        width: 23px;
+    }
+
+    /* ABOUT */
+    #about {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .about-image-frame {
+        max-width: 250px;
+        padding: 8px;
+        border-radius: 15px;
+    }
+
+    .about-image {
+        max-height: 310px;
+        border-width: 3px;
+        border-radius: 10px;
+    }
+
+    .about-image-decoration {
+        right: -8px;
+        bottom: -8px;
+        width: 65px;
+        height: 65px;
+    }
+
+    #about h1 {
+        font-size: 1.65rem;
+    }
+
+    .about-description {
+        font-size: .9rem;
+        line-height: 1.75;
+        text-align: left;
+    }
+
+    .about-highlight {
+        align-items: stretch !important;
+        flex-direction: column;
+        gap: .75rem;
+    }
+
+    .about-years {
+        width: 100%;
+        min-width: 0;
+        padding: 1rem;
+    }
+
+    .about-years h2 {
+        font-size: 2rem;
+    }
+
+    .about-points p {
+        margin-bottom: .6rem;
+        font-size: .82rem;
+    }
+
+    .about-info-card {
+        padding: 1rem;
+    }
+
+    /* STATISTIK */
+    .school-facts {
+        padding: 2.5rem 0;
+    }
+
+    .school-facts-card {
+        min-height: 165px;
+        padding: 1rem .5rem;
+        border-radius: .8rem;
+    }
+
+    .school-facts-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        margin-bottom: .55rem;
+        border-radius: 12px;
+        font-size: 1.1rem;
+    }
+
+    .school-facts-value {
+        font-size: 1.8rem;
+    }
+
+    .school-facts-label {
+        font-size: .75rem;
+    }
+
+    /* VIDEO DAN FASILITAS */
+    .school-video-card {
+        padding: .75rem;
+        border-radius: .9rem;
+    }
+
+    .school-video-card::before {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .school-video-card::after {
+        width: 3.5rem;
+        height: 2rem;
+    }
+
+    .school-video-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .4rem;
+        margin-bottom: .75rem;
+    }
+
+    .school-video-label {
+        font-size: .72rem;
+    }
+
+    .school-video-tag {
+        font-size: .65rem;
+    }
+
+    .school-video-frame {
+        border-width: 2px;
+        border-radius: .7rem;
+    }
+
+    .school-updates-title {
+        font-size: 1.6rem;
+    }
+
+    .school-updates-description {
+        font-size: .88rem;
+    }
+
+    .school-facility-item {
+        padding: .85rem;
+    }
+
+    .school-facility-icon {
+        width: 37px;
+        height: 37px;
+        margin-bottom: .55rem;
+        border-radius: 10px;
+        font-size: .95rem;
+    }
+
+    .school-facility-item h3 {
+        font-size: .88rem;
+    }
+
+    .school-facility-item p {
+        font-size: .78rem;
+    }
+
+    /* GALERI */
+    #services .gallery-preview-image,
+    #services .gallery-preview-placeholder {
+        height: 175px;
+    }
+
+    #services .gallery-preview-body {
+        min-height: 0;
+        padding: .85rem;
+    }
+
+    #services .gallery-preview-title {
+        font-size: .95rem;
+    }
+
+    #services .gallery-preview-description {
+        font-size: .82rem;
+    }
+
+    /* PROGRAM */
+    .program-title {
+        font-size: 1.6rem;
+    }
+
+    .project-item .program-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .project-item .project-title {
+        height: 65px;
+        font-size: .85rem;
+    }
+
+    /* ORGANISASI */
+    .organization-banner-frame {
+        border-radius: .8rem;
+    }
+
+    .organization-banner {
+        height: auto;
+    }
+
+    .organization-card {
+        padding: 1rem;
+    }
+
+    .organization-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .organization-documentation-hint {
+        font-size: .78rem;
+    }
+
+    .organization-gallery-photo {
+        aspect-ratio: 4 / 3;
+    }
+
+    /* TESTIMONI */
+    .testimonial-text {
+        font-size: .85rem;
+        line-height: 1.7;
+    }
+
+    .testimonial-img {
+        width: 65px;
+        height: 65px;
+    }
+
+    /* FOOTER */
+    .footer {
+        padding-top: 2.5rem;
+    }
+
+    .footer .row {
+        row-gap: 1.5rem;
+    }
+
+    .footer h4,
+    .footer h5 {
+        font-size: 1.05rem;
+    }
+
+    .footer p,
+    .footer a {
+        font-size: .85rem;
+        line-height: 1.7;
+    }
+
+    .copyright {
+        padding: .9rem .5rem;
+        font-size: .75rem;
+        line-height: 1.6;
+    }
+
+    /* TOMBOL */
+    .back-to-top {
+        right: 12px;
+        bottom: 12px;
+        width: 40px;
+        height: 40px;
+    }
+
+    /* MODAL */
+    .modal-video .modal-dialog {
+        max-width: calc(100% - 1rem);
+        margin: 3rem auto 1rem;
+    }
+
+    /* TABEL */
+    .table-responsive table {
+        min-width: 550px;
+    }
+}
+
+/* =========================================================
+   HP LAYAR KECIL: MAKSIMAL 380px
+========================================================= */
+@media (max-width: 380px) {
+
+    .school-brand-copy strong {
+        font-size: .75rem;
+    }
+
+    .school-brand-copy small {
+        font-size: .52rem;
+    }
+
+    .school-brand-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    #header-carousel .carousel-item {
+        height: 490px;
+        min-height: 460px;
+    }
+
+    #header-carousel .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .hero-eyebrow {
+        font-size: .68rem;
+    }
+
+    .school-facts-card {
+        min-height: 150px;
+    }
+
+    .school-facts-value {
+        font-size: 1.55rem;
+    }
+
+    .school-facts-label {
+        font-size: .68rem;
+    }
+
+    .about-image-frame {
+        max-width: 220px;
+    }
+
+    .about-years h2 {
+        font-size: 1.7rem;
+    }
+}
+
+/* =========================================================
+   AKSESIBILITAS: KURANGI ANIMASI
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* =================================
+   RESPONSIVE CAROUSEL MOBILE
+================================= */
+@media (max-width: 767.98px) {
+    #header-carousel .carousel-item {
+        height: 340px;
+        min-height: 340px;
+        overflow: hidden;
+    }
+
+    #header-carousel .carousel-item > img.w-100 {
+        width: 100%;
+        height: 340px;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    #header-carousel .carousel-caption {
+        inset: 0;
+        align-items: center;
+        padding: 15px 10px 35px;
+        text-align: left;
+    }
+
+    #header-carousel .carousel-caption .container {
+        padding: 0 10px;
+    }
+
+    #header-carousel .carousel-caption .col-lg-10 {
+        width: 100%;
+    }
+
+    #header-carousel .hero-eyebrow {
+        margin-bottom: 10px;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    #header-carousel .carousel-title-group {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    #header-carousel .carousel-item img.carousel-school-logo {
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        padding: .15rem;
+        object-fit: contain;
+    }
+
+    #header-carousel .hero-title {
+        margin: 0;
+        font-size: 21px !important;
+        line-height: 1.2;
+        font-weight: 800;
+    }
+
+    #header-carousel .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 15px;
+    }
+
+    #header-carousel .hero-button {
+        width: auto;
+        min-height: 38px;
+        padding: 8px 13px;
+        border-radius: 5px;
+        font-size: 10px;
+    }
+
+    #header-carousel .hero-button i {
+        margin-right: 4px !important;
+    }
+
+    #header-carousel .carousel-control-prev,
+    #header-carousel .carousel-control-next {
+        bottom: .55rem;
+        width: 38px;
+        height: 38px;
+        transform: none;
+    }
+
+    #header-carousel .carousel-indicators {
+        bottom: 10px;
+        margin-bottom: 0;
+    }
+
+    #header-carousel .carousel-indicators button {
+        width: 18px;
+        height: 3px;
+    }
+}
+
+@media (max-width: 380px) {
+    #header-carousel .carousel-item,
+    #header-carousel .carousel-item > img.w-100 {
+        height: 300px;
+        min-height: 300px;
+    }
+
+    #header-carousel .hero-title {
+        font-size: 18px !important;
+    }
+
+    #header-carousel .carousel-item img.carousel-school-logo {
+        flex-basis: 35px;
+        width: 35px;
+        height: 35px;
+    }
+
+    #header-carousel .hero-button {
+        min-height: 36px;
+        padding: 7px 10px;
+        font-size: 9px;
+    }
+}
+
+/* =====================================
+   MOBILE COMPACT DESIGN
+===================================== */
+@media (max-width: 575.98px) {
+    body {
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: 1.45rem !important;
+    }
+
+    h2 {
+        font-size: 1.25rem !important;
+    }
+
+    h3 {
+        font-size: 1rem !important;
+    }
+
+    h4,
+    h5 {
+        font-size: .9rem !important;
+    }
+
+    p {
+        font-size: .8rem;
+        line-height: 1.55;
+    }
+
+    section,
+    #about,
+    #features,
+    #services,
+    #projects,
+    #organizations,
+    #testimonials {
+        padding-top: 1.7rem !important;
+        padding-bottom: 1.7rem !important;
+    }
+
+    .container,
+    .container-fluid {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .row {
+        --bs-gutter-x: .9rem;
+        --bs-gutter-y: .9rem;
+    }
+
+    .school-navbar-inner {
+        min-height: 58px;
+    }
+
+    .school-brand-icon {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+        font-size: .9rem;
+    }
+
+    .school-brand-copy strong {
+        font-size: .72rem;
+    }
+
+    .school-brand-copy small {
+        font-size: .5rem;
+    }
+
+    .school-navbar .school-navbar-toggler {
+        width: 35px;
+        height: 34px;
+    }
+
+    .school-navbar .navbar-nav .nav-link {
+        padding: .55rem .4rem;
+        font-size: .8rem;
+    }
+
+    #header-carousel .carousel-item {
+        height: 400px;
+        min-height: 400px;
+    }
+
+    #header-carousel .carousel-caption {
+        padding: 1rem 1.5rem 3.5rem;
+    }
+
+    #header-carousel .carousel-item img.carousel-school-logo {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+    }
+
+    .carousel-title-group {
+        gap: .5rem;
+        margin-bottom: .8rem;
+    }
+
+    .hero-eyebrow {
+        margin-bottom: .4rem;
+        font-size: .65rem;
+    }
+
+    #header-carousel .hero-title {
+        font-size: 1.55rem;
+        line-height: 1.15;
+    }
+
+    #header-carousel .hero-button {
+        min-height: 36px;
+        padding: .5rem .8rem;
+        font-size: .72rem;
+    }
+
+    .hero-actions {
+        gap: .45rem;
+    }
+
+    #header-carousel .carousel-control-prev,
+    #header-carousel .carousel-control-next {
+        width: 30px;
+        height: 30px;
+    }
+
+    .about-image-frame {
+        max-width: 190px;
+        padding: 6px;
+    }
+
+    .about-image {
+        max-height: 240px;
+        border-width: 2px;
+    }
+
+    .about-image-decoration {
+        width: 45px;
+        height: 45px;
+    }
+
+    .about-description {
+        font-size: .78rem;
+    }
+
+    .about-years {
+        padding: .75rem;
+    }
+
+    .about-years h2 {
+        font-size: 1.5rem !important;
+    }
+
+    .about-points p {
+        font-size: .72rem;
+    }
+
+    .about-info-card {
+        padding: .75rem !important;
+    }
+
+    .about-info-icon {
+        width: 35px;
+        height: 35px;
+        font-size: .85rem;
+    }
+
+    .school-facts {
+        padding: 1.7rem 0 !important;
+    }
+
+    .school-facts-card {
+        min-height: 125px;
+        padding: .7rem .4rem;
+        border-radius: .65rem;
+    }
+
+    .school-facts-icon {
+        width: 35px;
+        height: 35px;
+        flex-basis: 35px;
+        margin-bottom: .4rem;
+        font-size: .9rem;
+    }
+
+    .school-facts-value {
+        font-size: 1.35rem;
+    }
+
+    .school-facts-label {
+        font-size: .65rem;
+    }
+
+    .school-video-card {
+        padding: .6rem;
+        border-radius: .7rem;
+    }
+
+    .school-video-label {
+        font-size: .65rem;
+    }
+
+    .school-video-tag {
+        font-size: .58rem;
+    }
+
+    .school-updates-title {
+        font-size: 1.3rem;
+    }
+
+    .school-updates-description {
+        font-size: .78rem;
+    }
+
+    .school-facility-item {
+        padding: .7rem;
+        border-radius: .65rem;
+    }
+
+    .school-facility-icon {
+        width: 32px;
+        height: 32px;
+        margin-bottom: .4rem;
+        font-size: .8rem;
+    }
+
+    .school-facility-item h3 {
+        font-size: .78rem;
+    }
+
+    .school-facility-item p {
+        font-size: .68rem;
+    }
+
+    #services .gallery-preview-image,
+    #services .gallery-preview-placeholder {
+        height: 130px;
+    }
+
+    #services .gallery-preview-body {
+        min-height: 0;
+        padding: .7rem;
+    }
+
+    #services .gallery-preview-title {
+        font-size: .82rem;
+    }
+
+    #services .gallery-preview-description {
+        font-size: .7rem;
+    }
+
+    #services .gallery-preview-link {
+        font-size: .72rem;
+    }
+
+    .program-title {
+        font-size: 1.3rem !important;
+    }
+
+    .project-item .program-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .project-item .project-title {
+        height: 55px;
+        font-size: .75rem;
+    }
+
+    .organization-card {
+        padding: .75rem;
+    }
+
+    .organization-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .organization-documentation-hint {
+        font-size: .7rem;
+    }
+
+    .testimonial-text {
+        font-size: .75rem;
+    }
+
+    .testimonial-img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .footer {
+        padding-top: 1.7rem !important;
+    }
+
+    .footer h4,
+    .footer h5 {
+        font-size: .9rem;
+    }
+
+    .footer p,
+    .footer a {
+        font-size: .72rem;
+    }
+
+    .copyright {
+        padding: .7rem .4rem;
+        font-size: .65rem;
+    }
+
+    .back-to-top {
+        right: 10px;
+        bottom: 10px;
+        width: 34px;
+        height: 34px;
+    }
+}
+
+@media (max-width: 380px) {
+    #header-carousel .carousel-item {
+        height: 370px;
+        min-height: 370px;
+    }
+
+    #header-carousel .hero-title {
+        font-size: 1.35rem;
+    }
+
+    .school-facts-card {
+        min-height: 115px;
+    }
+
+    .school-facts-value {
+        font-size: 1.2rem;
+    }
+
+    .about-image-frame {
+        max-width: 170px;
+    }
+
+    #services .gallery-preview-image,
+    #services .gallery-preview-placeholder {
+        height: 115px;
+    }
+}
