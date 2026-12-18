@@ -1,0 +1,19 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+    --app-font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--app-font-family);
+}
+
+img,
+svg {
+    max-width: 100%;
+}
