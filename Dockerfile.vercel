@@ -69,4 +69,4 @@ ENV QUEUE_CONNECTION=sync
 
 USER www-data
 
-CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
+CMD ["sh", "-c", "echo '=== STARTUP CHECK ==='; id; echo \"PORT=${PORT:-not-set}\"; ls -l /etc/frankenphp/Caddyfile; php -v; php artisan --version; echo '=== START FRANKENPHP ==='; exec frankenphp run --config /etc/frankenphp/Caddyfile"]
