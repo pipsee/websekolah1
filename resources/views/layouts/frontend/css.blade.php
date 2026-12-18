@@ -1,3 +1,5 @@
+@vite('resources/js/app.js')
+
 <link href="{{ asset('frontend/img/favicon.ico') }}" rel="icon">
 
     <!-- Google Web Fonts -->
