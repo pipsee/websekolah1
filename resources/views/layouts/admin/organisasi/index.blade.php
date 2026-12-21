@@ -30,6 +30,45 @@
                 </div>
             @endif
 
+            <section class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h2 class="h4 mb-3">Tambah Organisasi</h2>
+                    <form method="POST" action="{{ route('admin.organisasi.store') }}">
+                        @csrf
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label for="organisasi-nama" class="form-label">Nama organisasi</label>
+                                <input id="organisasi-nama" name="nama" type="text" class="form-control"
+                                    value="{{ old('nama') }}" maxlength="120" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="organisasi-slug" class="form-label">Slug <span class="text-muted">(opsional)</span></label>
+                                <input id="organisasi-slug" name="slug" type="text" class="form-control"
+                                    value="{{ old('slug') }}" maxlength="40"
+                                    pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
+                                    placeholder="contoh: futsal">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="organisasi-ikon" class="form-label">Ikon</label>
+                                <input id="organisasi-ikon" name="ikon" type="text" class="form-control"
+                                    value="{{ old('ikon', 'fa-users') }}" maxlength="50"
+                                    placeholder="fa-users">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="organisasi-deskripsi" class="form-label">Deskripsi</label>
+                                <textarea id="organisasi-deskripsi" name="deskripsi" class="form-control"
+                                    rows="2" maxlength="2000" required>{{ old('deskripsi') }}</textarea>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-plus-circle me-2"></i>Tambah Organisasi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
             <div class="row g-4">
                 @foreach ($organisasi as $slug => $data)
                     <div class="col-12">

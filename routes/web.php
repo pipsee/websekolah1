@@ -36,6 +36,7 @@ Route::middleware(['auth', 'admin'])
         Route::get('/home', [HomeController::class, 'admin'])->name('home');
         Route::resource('galeri', GaleriController::class);
         Route::get('/organisasi', [OrganisasiFotoController::class, 'index'])->name('organisasi.index');
+        Route::post('/organisasi', [OrganisasiFotoController::class, 'storeOrganization'])->name('organisasi.store');
         Route::put('/organisasi/{slug}', [OrganisasiFotoController::class, 'updateInfo'])
             ->name('organisasi.update');
         Route::post('/organisasi/{slug}/foto', [OrganisasiFotoController::class, 'store'])

@@ -14,6 +14,38 @@ class AdminOrganisasiFotoTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_admin_can_add_a_new_organization(): void
+    {
+        $admin = new User();
+        $admin->role = 'admin';
+
+        $this->actingAs($admin)
+            ->post(route('admin.organisasi.store'), [
+                'nama' => 'Futsal',
+                'slug' => 'futsal',
+                'deskripsi' => 'Organisasi dan kegiatan futsal siswa.',
+                'ikon' => 'fa-futbol',
+            ])
+            ->assertRedirect(route('admin.organisasi.index'));
+
+        $this->assertDatabaseHas('organisasi', [
+            'slug' => 'futsal',
+            'nama' => 'Futsal',
+            'deskripsi' => 'Organisasi dan kegiatan futsal siswa.',
+            'ikon' => 'fa-futbol',
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Futsal')
+            ->assertSee(route('organisasi.gallery', 'futsal'));
+
+        $this->get(route('organisasi.gallery', 'futsal'))
+            ->assertOk()
+            ->assertSee('Futsal')
+            ->assertSee('Organisasi dan kegiatan futsal siswa.');
+    }
+
     public function test_admin_can_add_replace_and_remove_organization_photos(): void
     {
         Storage::fake('public');

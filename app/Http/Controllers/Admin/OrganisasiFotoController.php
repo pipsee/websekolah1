@@ -8,6 +8,7 @@ use App\Models\Organisasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use RuntimeException;
 use Throwable;
 
@@ -28,6 +29,34 @@ class OrganisasiFotoController extends Controller
         );
     }
 
+    public function storeOrganization(Request $request)
+    {
+        $validated = $request->validate([
+            'nama' => ['required', 'string', 'max:120'],
+            'deskripsi' => ['required', 'string', 'max:2000'],
+            'slug' => ['nullable', 'string', 'max:40', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', 'unique:organisasi,slug'],
+            'ikon' => ['nullable', 'string', 'max:50'],
+        ]);
+
+        $slug = $validated['slug'] ?? Str::slug($validated['nama']);
+        if ($slug === '') {
+            return back()->withErrors(['nama' => 'Nama organisasi tidak dapat dijadikan slug.'])->withInput();
+        }
+
+        $slug = $this->uniqueSlug($slug);
+
+        Organisasi::create([
+            'slug' => $slug,
+            'nama' => $validated['nama'],
+            'deskripsi' => $validated['deskripsi'],
+            'ikon' => $validated['ikon'] ?? 'fa-users',
+        ]);
+
+        return redirect()
+            ->route('admin.organisasi.index')
+            ->with('success', 'Organisasi '.$validated['nama'].' berhasil ditambahkan.');
+    }
+
     public function updateInfo(Request $request, string $slug)
     {
         $this->organisasi($slug);
@@ -35,6 +64,7 @@ class OrganisasiFotoController extends Controller
         $validated = $request->validate([
             'organisasi.'.$slug.'.nama' => ['required', 'string', 'max:120'],
             'organisasi.'.$slug.'.deskripsi' => ['required', 'string', 'max:2000'],
+            'organisasi.'.$slug.'.ikon' => ['nullable', 'string', 'max:50'],
         ]);
         $data = $validated['organisasi'][$slug];
 
@@ -43,6 +73,7 @@ class OrganisasiFotoController extends Controller
             [
                 'nama' => $data['nama'],
                 'deskripsi' => $data['deskripsi'],
+                'ikon' => $data['ikon'] ?? null,
             ]
         );
 
@@ -173,5 +204,18 @@ class OrganisasiFotoController extends Controller
                 throw new RuntimeException('Gagal menghapus file foto organisasi.', 0, $previous);
             }
         }
+    }
+
+    private function uniqueSlug(string $slug): string
+    {
+        $base = $slug;
+        $number = 2;
+
+        while (Organisasi::where('slug', $slug)->exists()) {
+            $slug = $base.'-'.$number;
+            $number++;
+        }
+
+        return $slug;
     }
 }

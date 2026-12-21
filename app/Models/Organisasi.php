@@ -12,19 +12,29 @@ class Organisasi extends Model
         'slug',
         'nama',
         'deskripsi',
+        'ikon',
     ];
 
     public static function forPublicPage(string $slug): ?array
     {
         $data = config('organisasi.'.$slug);
-        if (! is_array($data)) {
+        $organisasi = static::where('slug', $slug)->first();
+
+        if (! is_array($data) && ! $organisasi) {
             return null;
         }
 
-        $organisasi = static::where('slug', $slug)->first();
+        $data = is_array($data) ? $data : [
+            'nama' => '',
+            'deskripsi' => '',
+            'ikon' => 'fa-users',
+            'gambar' => [],
+        ];
+
         if ($organisasi) {
             $data['nama'] = $organisasi->nama;
             $data['deskripsi'] = $organisasi->deskripsi;
+            $data['ikon'] = $organisasi->ikon ?: ($data['ikon'] ?? 'fa-users');
         }
 
         return $data;
@@ -33,16 +43,22 @@ class Organisasi extends Model
     public static function allForPublicPage(): array
     {
         $data = config('organisasi');
-        $organisasi = static::whereIn('slug', array_keys($data))->get()->keyBy('slug');
+        $organisasi = static::all();
 
-        foreach ($data as $slug => &$item) {
-            $record = $organisasi->get($slug);
-            if ($record) {
-                $item['nama'] = $record->nama;
-                $item['deskripsi'] = $record->deskripsi;
+        foreach ($organisasi as $record) {
+            if (isset($data[$record->slug])) {
+                $data[$record->slug]['nama'] = $record->nama;
+                $data[$record->slug]['deskripsi'] = $record->deskripsi;
+                $data[$record->slug]['ikon'] = $record->ikon ?: $data[$record->slug]['ikon'];
+            } else {
+                $data[$record->slug] = [
+                    'nama' => $record->nama,
+                    'deskripsi' => $record->deskripsi,
+                    'ikon' => $record->ikon ?: 'fa-users',
+                    'gambar' => [],
+                ];
             }
         }
-        unset($item);
 
         return $data;
     }
