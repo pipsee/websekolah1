@@ -361,7 +361,7 @@
                                 aria-label="Lihat galeri {{ $galeri->judul }}">
                                 @if ($fotoSampul)
                                     <img class="gallery-preview-image"
-                                        src="{{ asset('storage/'.$fotoSampul->foto) }}"
+                                        src="{{ app(\App\Support\PublicFileStorage::class)->url($fotoSampul->foto) }}"
                                         alt="Dokumentasi {{ $galeri->judul }}" loading="lazy">
                                 @else
                                     <div class="gallery-preview-placeholder" role="img"

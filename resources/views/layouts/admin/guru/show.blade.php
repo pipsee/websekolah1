@@ -16,7 +16,7 @@
             </div>
             <section class="card border-0 shadow-sm">
                 @if ($guru->foto)
-                    <img src="{{ asset('storage/'.$guru->foto) }}" alt="Foto {{ $guru->nama_guru }}"
+                    <img src="{{ app(\App\Support\PublicFileStorage::class)->url($guru->foto) }}" alt="Foto {{ $guru->nama_guru }}"
                         class="card-img-top" style="max-height: 360px; object-fit: contain;">
                 @endif
                 <dl class="card-body row mb-0">

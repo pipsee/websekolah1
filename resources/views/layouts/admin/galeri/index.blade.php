@@ -33,7 +33,7 @@
                         <div class="col-md-6 col-xl-4">
                             <article class="card h-100 border-0 shadow-sm">
                                 @if ($galeri->details->isNotEmpty())
-                                    <img src="{{ asset('storage/'.$galeri->details->first()->foto) }}"
+                                    <img src="{{ app(\App\Support\PublicFileStorage::class)->url($galeri->details->first()->foto) }}"
                                         alt="Foto {{ $galeri->judul }}" class="card-img-top"
                                         style="height: 220px; object-fit: cover;">
                                 @else

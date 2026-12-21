@@ -60,7 +60,7 @@
                                     <tr>
                                         <td>
                                             @if ($guru->foto)
-                                                <img src="{{ asset('storage/'.$guru->foto) }}"
+                                                <img src="{{ app(\App\Support\PublicFileStorage::class)->url($guru->foto) }}"
                                                     alt="Foto {{ $guru->nama_guru }}" class="rounded-circle"
                                                     width="48" height="48" style="object-fit: cover;">
                                             @else

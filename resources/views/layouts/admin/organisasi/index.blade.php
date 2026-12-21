@@ -158,7 +158,7 @@
                                     @foreach ($fotoUnggahan->get($slug, collect()) as $foto)
                                         <div class="col-6 col-md-4 col-xl-3">
                                             <figure class="mb-0">
-                                                <img src="{{ asset('storage/'.$foto->foto) }}"
+                                                <img src="{{ app(\App\Support\PublicFileStorage::class)->url($foto->foto) }}"
                                                     alt="Dokumentasi {{ $data['nama'] }}"
                                                     class="img-fluid w-100 rounded"
                                                     style="height: 180px; object-fit: cover;">

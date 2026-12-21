@@ -8,9 +8,9 @@
             <div class="carousel-inner bg-light">
                 @foreach ($galeri->details as $detail)
                     <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
-                        <a href="{{ asset('storage/'.$detail->foto) }}" target="_blank" rel="noopener"
+                        <a href="{{ app(\App\Support\PublicFileStorage::class)->url($detail->foto) }}" target="_blank" rel="noopener"
                             aria-label="Buka foto {{ $loop->iteration }} dalam ukuran asli">
-                            <img src="{{ asset('storage/'.$detail->foto) }}"
+                            <img src="{{ app(\App\Support\PublicFileStorage::class)->url($detail->foto) }}"
                                 alt="Foto {{ $galeri->judul }} {{ $loop->iteration }}"
                                 class="d-block w-100"
                                 style="height: 70vh; max-height: 760px; min-height: 320px; object-fit: contain;">
@@ -38,7 +38,7 @@
                     data-bs-target="#{{ $carouselId }}" data-bs-slide-to="{{ $loop->index }}"
                     aria-label="Tampilkan foto {{ $loop->iteration }}"
                     aria-current="{{ $loop->first ? 'true' : 'false' }}">
-                    <img src="{{ asset('storage/'.$detail->foto) }}" alt=""
+                    <img src="{{ app(\App\Support\PublicFileStorage::class)->url($detail->foto) }}" alt=""
                         style="width: 96px; height: 68px; object-fit: cover;">
                 </button>
             @endforeach

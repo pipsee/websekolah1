@@ -4,10 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\FotoOrganisasi;
 use App\Models\Organisasi;
-use Illuminate\Support\Facades\Storage;
+use App\Support\PublicFileStorage;
 
 class FrontendOrganisasiController extends Controller
 {
+    public function __construct(private PublicFileStorage $files)
+    {
+    }
+
     public function show(string $slug)
     {
         $organisasi = Organisasi::forPublicPage($slug);
@@ -36,7 +40,7 @@ class FrontendOrganisasiController extends Controller
 
         foreach ($fotoUnggahan as $foto) {
             $gambar[] = [
-                'url' => Storage::disk('public')->url($foto->foto),
+                'url' => $this->files->url($foto->foto),
                 'nama' => basename($foto->foto),
             ];
         }

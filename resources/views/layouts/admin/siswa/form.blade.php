@@ -46,7 +46,7 @@
             <label for="foto" class="form-label">Foto Siswa (opsional)</label>
             @if ($siswa->foto)
                 <div class="mb-2">
-                    <img src="{{ asset('storage/'.$siswa->foto) }}" alt="Foto {{ $siswa->nama_siswa }}"
+                    <img src="{{ app(\App\Support\PublicFileStorage::class)->url($siswa->foto) }}" alt="Foto {{ $siswa->nama_siswa }}"
                         class="img-thumbnail" style="max-height: 180px;">
                 </div>
             @endif

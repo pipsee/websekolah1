@@ -79,7 +79,7 @@
                 @foreach ($galeri->details as $detail)
                     <div class="col-6 col-md-4">
                         <div class="bg-white border p-3 h-100">
-                            <img src="{{ asset('storage/'.$detail->foto) }}" alt="Foto {{ $galeri->judul }}"
+                            <img src="{{ app(\App\Support\PublicFileStorage::class)->url($detail->foto) }}" alt="Foto {{ $galeri->judul }}"
                                 class="img-fluid w-100 mb-3" style="height: 180px; object-fit: cover;">
                             @if ($galeri->details->count() > 1)
                                 <form method="POST"

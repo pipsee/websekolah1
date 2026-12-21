@@ -24,7 +24,7 @@
                                 <a href="{{ route('user.galeri.show', $galeri) }}"
                                     aria-label="Lihat galeri {{ $galeri->judul }}">
                                     @if ($galeri->details->isNotEmpty())
-                                        <img src="{{ asset('storage/'.$galeri->details->first()->foto) }}"
+                                        <img src="{{ app(\App\Support\PublicFileStorage::class)->url($galeri->details->first()->foto) }}"
                                             alt="Foto {{ $galeri->judul }}" class="card-img-top"
                                             style="height: 230px; object-fit: cover;">
                                     @else

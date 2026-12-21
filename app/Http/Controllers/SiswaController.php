@@ -4,13 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Guru;
 use App\Models\Siswa;
+use App\Support\PublicFileStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Throwable;
 
 class SiswaController extends Controller
 {
+    public function __construct(private PublicFileStorage $files)
+    {
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -138,19 +142,17 @@ class SiswaController extends Controller
             return null;
         }
 
-        $path = $request->file('foto')->store($directory, 'public');
-
-        if ($path === false) {
-            throw new RuntimeException('Foto gagal disimpan.');
-        }
-
-        return $path;
+        return $this->files->store($request->file('foto'), $directory);
     }
 
     private function deletePhoto(?string $path, ?Throwable $previous = null): void
     {
-        if ($path !== null && ! Storage::disk('public')->delete($path)) {
-            throw new RuntimeException('Gagal menghapus file foto.', 0, $previous);
+        if ($path !== null) {
+            try {
+                $this->files->delete($path);
+            } catch (Throwable $exception) {
+                throw new RuntimeException('Gagal menghapus file foto.', 0, $previous ?? $exception);
+            }
         }
     }
 }

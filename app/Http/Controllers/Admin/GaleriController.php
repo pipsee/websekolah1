@@ -5,15 +5,19 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\DetailGaleri;
 use App\Models\Galeri;
+use App\Support\PublicFileStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use RuntimeException;
 use Throwable;
 
 class GaleriController extends Controller
 {
+    public function __construct(private PublicFileStorage $files)
+    {
+    }
+
     public function index()
     {
         $galeris = Galeri::with('details')->latest()->paginate(12);
@@ -157,13 +161,7 @@ class GaleriController extends Controller
 
         try {
             foreach ($photos as $photo) {
-                $path = $photo->store('galeri', 'public');
-
-                if ($path === false) {
-                    throw new RuntimeException('Foto galeri gagal disimpan.');
-                }
-
-                $storedPaths[] = $path;
+                $storedPaths[] = $this->files->store($photo, 'galeri');
             }
         } catch (Throwable $exception) {
             $this->deleteStoredPhotos($storedPaths, $exception);
@@ -198,8 +196,14 @@ class GaleriController extends Controller
     private function deleteStoredPhotos(array $paths, ?Throwable $previous = null): void
     {
         foreach ($paths as $path) {
-            if (! Storage::disk('public')->delete($path)) {
-                throw new RuntimeException('Gagal menghapus file foto galeri.', 0, $previous);
+            try {
+                $this->files->delete($path);
+            } catch (Throwable $exception) {
+                throw new RuntimeException(
+                    'Gagal menghapus file foto galeri.',
+                    0,
+                    $previous ?? $exception
+                );
             }
         }
     }

@@ -44,7 +44,7 @@
             <label for="foto" class="form-label">Foto Guru (opsional)</label>
             @if ($guru->foto)
                 <div class="mb-2">
-                    <img src="{{ asset('storage/'.$guru->foto) }}" alt="Foto {{ $guru->nama_guru }}"
+                    <img src="{{ app(\App\Support\PublicFileStorage::class)->url($guru->foto) }}" alt="Foto {{ $guru->nama_guru }}"
                         class="img-thumbnail" style="max-height: 180px;">
                 </div>
             @endif

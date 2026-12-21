@@ -47,9 +47,9 @@
                     @foreach ($galeri->details as $detail)
                         <div class="col-6 col-md-4 col-xl-3">
                             <figure class="card h-100 border-0 shadow-sm mb-0">
-                                <a href="{{ asset('storage/'.$detail->foto) }}" target="_blank" rel="noopener"
+                                <a href="{{ app(\App\Support\PublicFileStorage::class)->url($detail->foto) }}" target="_blank" rel="noopener"
                                     aria-label="Buka foto {{ $loop->iteration }} dalam ukuran asli">
-                                    <img src="{{ asset('storage/'.$detail->foto) }}"
+                                    <img src="{{ app(\App\Support\PublicFileStorage::class)->url($detail->foto) }}"
                                         alt="Foto {{ $galeri->judul }} {{ $loop->iteration }}"
                                         class="card-img-top"
                                         style="height: 200px; object-fit: cover;"

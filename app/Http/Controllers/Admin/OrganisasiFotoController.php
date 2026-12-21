@@ -5,15 +5,19 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\FotoOrganisasi;
 use App\Models\Organisasi;
+use App\Support\PublicFileStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use RuntimeException;
 use Throwable;
 
 class OrganisasiFotoController extends Controller
 {
+    public function __construct(private PublicFileStorage $files)
+    {
+    }
+
     public function index()
     {
         $organisasi = Organisasi::allForPublicPage();
@@ -95,13 +99,7 @@ class OrganisasiFotoController extends Controller
 
         try {
             foreach ($validated['fotos'] as $foto) {
-                $path = $foto->store('organisasi/'.$slug, 'public');
-
-                if ($path === false) {
-                    throw new RuntimeException('Foto organisasi gagal disimpan.');
-                }
-
-                $storedPaths[] = $path;
+                $storedPaths[] = $this->files->store($foto, 'organisasi/'.$slug);
             }
 
             DB::transaction(function () use ($storedPaths, $slug): void {
@@ -131,10 +129,7 @@ class OrganisasiFotoController extends Controller
             'foto' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
-        $pathBaru = $validated['foto']->store('organisasi/'.$slug, 'public');
-        if ($pathBaru === false) {
-            throw new RuntimeException('Foto organisasi gagal disimpan.');
-        }
+        $pathBaru = $this->files->store($validated['foto'], 'organisasi/'.$slug);
 
         $pathLama = $foto->foto;
 
@@ -200,8 +195,14 @@ class OrganisasiFotoController extends Controller
     private function deleteStoredPhotos(array $paths, ?Throwable $previous = null): void
     {
         foreach ($paths as $path) {
-            if (! Storage::disk('public')->delete($path)) {
-                throw new RuntimeException('Gagal menghapus file foto organisasi.', 0, $previous);
+            try {
+                $this->files->delete($path);
+            } catch (Throwable $exception) {
+                throw new RuntimeException(
+                    'Gagal menghapus file foto organisasi.',
+                    0,
+                    $previous ?? $exception
+                );
             }
         }
     }
