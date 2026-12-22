@@ -49,7 +49,7 @@ class OrganizationGalleryTest extends TestCase
             ->assertOk()
             ->assertSee('Kegiatan Siswa')
             ->assertSee('Dokumentasi kegiatan terbaru siswa.')
-            ->assertSee(asset('storage/galeri/kegiatan-siswa.jpg'))
+            ->assertSee('/storage/galeri/kegiatan-siswa.jpg')
             ->assertSee(route('galeri.show', 'kegiatan-siswa'))
             ->assertSee('Lihat Semua Galeri');
     }

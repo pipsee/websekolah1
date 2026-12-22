@@ -60,8 +60,8 @@ class AdminGaleriAccessTest extends TestCase
             ->assertOk()
             ->assertSee('Dokumentasi Kegiatan')
             ->assertSee('Foto kegiatan siswa.')
-            ->assertSee(asset('storage/galeri/kegiatan-1.jpg'))
-            ->assertSee(asset('storage/galeri/kegiatan-2.jpg'))
+            ->assertSee('/storage/galeri/kegiatan-1.jpg')
+            ->assertSee('/storage/galeri/kegiatan-2.jpg')
             ->assertSee(route('admin.galeri.edit', $galeri))
             ->assertSee(route('galeri.show', $galeri->slug));
     }

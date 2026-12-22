@@ -79,4 +79,16 @@ class PublicFileStorageTest extends TestCase
 
         Storage::disk('public')->assertMissing($path);
     }
+
+    public function test_local_public_urls_do_not_use_a_remote_app_url(): void
+    {
+        config()->set('filesystems.disks.public.driver', 'local');
+        config()->set('filesystems.disks.public.url', null);
+        config()->set('app.url', 'https://production.example');
+
+        $this->assertSame(
+            '/storage/guru/photo.jpg',
+            app(PublicFileStorage::class)->url('guru/photo.jpg')
+        );
+    }
 }

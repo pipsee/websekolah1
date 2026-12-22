@@ -39,7 +39,7 @@ return [
         'public' => [
             'driver' => env('PUBLIC_FILESYSTEM_DRIVER', 'local'),
             'root' => storage_path('app/public'),
-            'url' => env('PUBLIC_FILESYSTEM_URL', env('APP_URL').'/storage'),
+            'url' => env('PUBLIC_FILESYSTEM_URL'),
             'visibility' => 'public',
             'throw' => false,
         ],
